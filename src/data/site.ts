@@ -91,6 +91,36 @@ export const status: { label: Text; value: Text }[] = [
 /** El primero se destaca en el inicio. */
 export const projects: Project[] = [
   {
+    name: 'AstraMusic',
+    description: {
+      en: 'A free, open source local music player for Android and Linux. It organizes your library into playlists, lets you reorder the queue, create your own themes and export playlists together with their audio files. No ads, no subscriptions.',
+      es: 'Reproductor de música local para Android y Linux, gratuito y de código abierto. Organiza tu biblioteca en playlists, permite reordenar la cola, crear temas propios y exportar playlists con sus audios. Sin anuncios ni suscripciones.',
+    },
+    role: { en: 'Solo project', es: 'Proyecto individual' },
+    status: { en: 'v1.3.0, MIT license', es: 'v1.3.0, licencia MIT' },
+    tech: ['Flutter', 'Dart', 'Drift', 'SQLite'],
+    repos: [{ href: 'https://github.com/nicorioso/AstraMusic' }],
+    url: 'https://github.com/nicorioso/AstraMusic/releases/latest',
+    urlLabel: { en: 'Download', es: 'Descargar' },
+    slug: 'astramusic',
+    shots: [
+      {
+        src: astraInicio,
+        alt: {
+          en: 'AstraMusic home screen with playlists and recently added songs',
+          es: 'Inicio de AstraMusic con playlists y canciones añadidas recientemente',
+        },
+      },
+      {
+        src: astraCola,
+        alt: {
+          en: 'AstraMusic expanded player next to the playback queue',
+          es: 'Reproductor ampliado de AstraMusic junto a la cola de reproducción',
+        },
+      },
+    ],
+  },
+  {
     name: 'TechCol',
     description: {
       en: 'An online store for computer components, with a public catalog, two-step sign-in, a cart, PayPal sandbox payments and an administration panel. I worked mainly on the backend.',
@@ -118,36 +148,6 @@ export const projects: Project[] = [
         alt: {
           en: 'TechCol administration panel listing products with price and stock',
           es: 'Panel de administración de TechCol con la lista de productos, precios y existencias',
-        },
-      },
-    ],
-  },
-  {
-    name: 'AstraMusic',
-    description: {
-      en: 'A free, open source local music player for Android and Linux. It organizes your library into playlists, lets you reorder the queue, create your own themes and export playlists together with their audio files. No ads, no subscriptions.',
-      es: 'Reproductor de música local para Android y Linux, gratuito y de código abierto. Organiza tu biblioteca en playlists, permite reordenar la cola, crear temas propios y exportar playlists con sus audios. Sin anuncios ni suscripciones.',
-    },
-    role: { en: 'Solo project', es: 'Proyecto individual' },
-    status: { en: 'v1.3.0, MIT license', es: 'v1.3.0, licencia MIT' },
-    tech: ['Flutter', 'Dart', 'Drift', 'SQLite'],
-    repos: [{ href: 'https://github.com/nicorioso/AstraMusic' }],
-    url: 'https://github.com/nicorioso/AstraMusic/releases/latest',
-    urlLabel: { en: 'Download', es: 'Descargar' },
-    slug: 'astramusic',
-    shots: [
-      {
-        src: astraInicio,
-        alt: {
-          en: 'AstraMusic home screen with playlists and recently added songs',
-          es: 'Inicio de AstraMusic con playlists y canciones añadidas recientemente',
-        },
-      },
-      {
-        src: astraCola,
-        alt: {
-          en: 'AstraMusic expanded player next to the playback queue',
-          es: 'Reproductor ampliado de AstraMusic junto a la cola de reproducción',
         },
       },
     ],
