@@ -1,11 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import WindowCard from '../components/WindowCard';
 import Wordmark from '../components/Wordmark.astro';
 import Pending from '../components/Pending.astro';
 import Icon from '../components/Icon';
 import { THEMES } from '../lib/desktop';
-import { site, projects, stack, links } from '../data/site';
+import { site, projects, experience, education, stack, links } from '../data/site';
 
 // En producción solo se publica lo que está completo.
 const dev = import.meta.env.DEV;
@@ -16,18 +17,19 @@ const shownLinks = links.filter((l) => dev || l.href);
 const sections = [
   { id: 'inicio', label: 'inicio', show: true },
   { id: 'proyectos', label: 'proyectos', show: shownProjects.length > 0 },
+  { id: 'experiencia', label: 'experiencia', show: experience.length > 0 },
   { id: 'stack', label: 'stack', show: shownStack.length > 0 },
   { id: 'contacto', label: 'contacto', show: shownLinks.length > 0 },
 ].filter((s) => s.show);
 const has = (id: string) => sections.some((s) => s.id === id);
-const title = site.role ? `${site.name} | ${site.role}` : site.name;
+const title = site.role ? `${site.fullName} | ${site.role}` : site.fullName;
 ---
 <BaseLayout title={title} description={site.description} sections={sections.map(({ id, label }) => ({ id, label }))}>
   <section id="inicio" class="space tiles tiles-home" data-tone="accent" data-intensity="0.85">
     <WindowCard title="inicio" class="is-master">
       <h1>
-        <span class="sr-only">{site.name}</span>
         <Wordmark text={site.name} />
+        <span class="full-name">{site.fullName}</span>
       </h1>
       {site.role ? <p class="role">{site.role}</p> : <Pending what="site.role, tu rol en una línea" />}
       {site.bio ? <p class="prose">{site.bio}</p> : <Pending what="site.bio, dos o tres frases sobre ti" />}
@@ -66,19 +68,51 @@ const title = site.role ? `${site.name} | ${site.role}` : site.name;
   {has('proyectos') && (
     <section id="proyectos" class="space" data-tone="deep" data-intensity="0.7" aria-labelledby="t-proyectos">
       <h2 id="t-proyectos" class="space-title">Proyectos</h2>
-      <div class:list={['tiles', 'tiles-projects', { 'is-single': shownProjects.length < 3 }]}>
+      <div class="tiles tiles-projects">
         {shownProjects.map((p) => (
-          <WindowCard title={p.name} heading={3} meta={p.draft ? 'borrador' : undefined}>
+          <WindowCard title={p.name} heading={3} meta={p.draft ? 'borrador' : undefined} class={p.shots ? 'is-wide' : ''}>
+            {p.shots && (
+              <div class="shots">
+                {p.shots.map((s) => (
+                  <Image src={s.src} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 42rem, 92vw" quality={80} />
+                ))}
+              </div>
+            )}
             {p.description ? <p class="prose">{p.description}</p> : <Pending what="description" />}
             {p.tech.length > 0 && <ul class="tech">{p.tech.map((t) => <li>{t}</li>)}</ul>}
             {(p.url || p.repo) && (
               <div class="actions">
-                {p.url && <a class="action" href={p.url}>Abrir <span class="sr-only">{p.name}</span><Icon name="link" /></a>}
+                {p.url && <a class="action" href={p.url}>{p.urlLabel ?? 'Abrir'} <span class="sr-only">{p.name}</span><Icon name="link" /></a>}
                 {p.repo && <a class="action" href={p.repo}>Código <span class="sr-only">de {p.name}</span><Icon name="code" /></a>}
               </div>
             )}
           </WindowCard>
         ))}
+      </div>
+    </section>
+  )}
+
+  {has('experiencia') && (
+    <section id="experiencia" class="space" data-tone="hot" data-intensity="0.6" aria-labelledby="t-experiencia">
+      <h2 id="t-experiencia" class="space-title">Experiencia</h2>
+      <div class="tiles tiles-cv">
+        <WindowCard title="trabajo">
+          {experience.map((e) => (
+            <div class="entry">
+              <h3>{e.title}</h3>
+              <p class="entry-meta">{e.place}, {e.date}</p>
+              <ul class="points">{e.points.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          ))}
+        </WindowCard>
+        <WindowCard title="formación">
+          {education.map((e) => (
+            <div class="entry">
+              <h3>{e.title}</h3>
+              <p class="entry-meta">{e.place}, {e.date}</p>
+            </div>
+          ))}
+        </WindowCard>
       </div>
     </section>
   )}
@@ -102,7 +136,7 @@ const title = site.role ? `${site.name} | ${site.role}` : site.name;
   )}
 
   {has('contacto') && (
-    <section id="contacto" class="space" data-tone="hot" data-intensity="0.7" aria-labelledby="t-contacto">
+    <section id="contacto" class="space" data-tone="accent" data-intensity="0.7" aria-labelledby="t-contacto">
       <h2 id="t-contacto" class="space-title">Contacto</h2>
       <WindowCard title="enlaces">
         <ul class="contact">
