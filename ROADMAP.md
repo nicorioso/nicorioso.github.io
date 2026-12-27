@@ -1,0 +1,30 @@
+# Pendientes
+
+Tareas aplazadas, por prioridad. Las reglas del proyecto están en [AGENTS.md](AGENTS.md).
+
+## Necesita al propietario
+
+- [ ] **Dominio:** renombrar el repositorio a `nicorioso.github.io` en GitHub y
+      actualizar el remoto local. Después, cambiar `REPO` en `src/data/site.ts`.
+- [ ] **CV:** crear un PDF público sin datos de terceros (la referencia laboral
+      incluye teléfono y correo) y con la dirección nueva. Se guarda en `public/` y
+      se declara en `site.cv`.
+- [ ] **GitHub:** corregir la biografía, cambiar el enlace del perfil al sitio nuevo
+      y añadir descripción y temas a los repositorios fijados.
+- [ ] **Portafolio antiguo:** retirarlo o dejar en él un enlace al nuevo.
+- [ ] **Recomendación:** pedir una cita breve, con permiso para publicarla.
+
+## Contenido
+
+- [ ] **MDA_project:** aplazado. Añadirlo con capturas y caso de estudio; es el
+      proyecto más cercano al perfil .NET que se busca.
+- [ ] **Aviatur:** contar la experiencia como caso, con un resultado autorizado y sin
+      información interna.
+- [ ] **Uso de IA:** explicar cómo se revisa y prueba el código hecho con asistentes.
+- [ ] **AstraMusic:** añadir una captura de la versión de Android.
+
+## Técnico
+
+- [ ] Medir el fondo WebGL en un teléfono real.
+- [ ] Revisar el sitio con un lector de pantalla.
+- [ ] Registrar el sitio en Google Search Console y enviar `sitemap.xml`.
