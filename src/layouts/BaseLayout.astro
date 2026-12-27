@@ -5,51 +5,83 @@ import '../styles/retro-dom.css';
 import BgCanvas from '../background/BgCanvas.astro';
 import NavbarTui from '../components/NavbarTui';
 import { THEMES } from '../lib/desktop';
+import { DEFAULT_LANG, LANGS, asset, otherLang, path, ui, type Lang } from '../i18n';
 
 interface Props {
+  lang: Lang;
   title: string;
   description: string;
-  sections: { id: string; label: string }[];
+  /** Ruta sin idioma; vacía en el inicio */
+  route?: string;
+  jsonLd?: object;
 }
-const { title, description, sections } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const { lang, title, description, route = '', jsonLd } = Astro.props;
+const t = ui[lang];
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const canonical = absolute(path(lang, route));
+const image = absolute(asset('og.png'));
+
+const home = route ? path(lang) : '';
+const sections = (['home', 'projects', 'experience', 'stack', 'contact'] as const).map((id) => ({
+  id,
+  label: t[id],
+  href: `${home}#${id}`,
+}));
+const alt = otherLang(lang);
 const fontFace = `@font-face{font-family:'JetBrains Mono Variable';font-weight:100 800;font-display:swap;src:url(${fontUrl}) format('woff2')}`;
 ---
 <!doctype html>
-<html lang="es" data-theme={THEMES[0]} data-themes={THEMES.join(' ')}>
+<html lang={lang} data-theme={THEMES[0]} data-themes={THEMES.join(' ')}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absolute(path(l, route))} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(path(DEFAULT_LANG, route))} />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CO'} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nicolas Rios Osorio, junior full stack developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href={asset('favicon.svg')} />
     <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin />
     <style is:inline set:html={fontFace}></style>
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
     <script is:inline>
       // Antes del primer pintado: evita el parpadeo de tema y respeta reduced-motion.
       (() => {
         const el = document.documentElement;
-        let theme, motion;
+        let theme, motion, keys;
         try {
           theme = localStorage.getItem('theme');
           motion = localStorage.getItem('motion');
+          keys = localStorage.getItem('keys');
         } catch {}
         if (el.dataset.themes.split(' ').includes(theme)) el.dataset.theme = theme;
+        el.dataset.keys = keys || 'on';
         el.dataset.motion =
           motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
       })();
     </script>
   </head>
   <body>
-    <a class="skip" href={`#${sections[1]?.id ?? sections[0]?.id}`}>Saltar al contenido</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <BgCanvas />
-    <NavbarTui sections={sections} client:idle />
-    <main class="desktop"><slot /></main>
+    <NavbarTui
+      sections={sections}
+      current={route ? 'projects' : 'home'}
+      alt={{ lang: alt, href: path(alt, route), label: alt === 'en' ? 'English' : 'Español' }}
+      labels={{ sections: t.sections, switchTheme: t.switchTheme, pause: t.pause, resume: t.resume }}
+      client:idle
+    />
+    <main id="main" class="desktop" tabindex="-1"><slot /></main>
     <script>
       import { watchSections } from '../lib/desktop';
       watchSections();

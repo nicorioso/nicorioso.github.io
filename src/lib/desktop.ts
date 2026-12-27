@@ -1,5 +1,5 @@
 /**
- * Estado compartido del "escritorio": tema, movimiento, sección y renderer.
+ * Estado compartido del "escritorio": tema, movimiento, atajos, sección y renderer.
  * Vive en los data-* de <html>, así CSS, islas y shader leen la misma fuente.
  */
 /** El primero es el predeterminado. */
@@ -17,7 +17,7 @@ function store(key: string, value: string) {
   }
 }
 
-function set(key: 'theme' | 'motion' | 'section' | 'renderer', value: string) {
+function set(key: 'theme' | 'motion' | 'keys' | 'section' | 'renderer', value: string) {
   if (root().dataset[key] === value) return;
   root().dataset[key] = value;
   window.dispatchEvent(new Event(EVENT));
@@ -36,6 +36,14 @@ export function setTheme(theme: Theme) {
 export function setMotion(on: boolean) {
   store('motion', on ? 'on' : 'off');
   set('motion', on ? 'on' : 'off');
+}
+
+/** Los atajos de una sola tecla deben poder desactivarse (WCAG 2.1.4). */
+export const areKeysOn = () => root().dataset.keys !== 'off';
+
+export function setKeys(on: boolean) {
+  store('keys', on ? 'on' : 'off');
+  set('keys', on ? 'on' : 'off');
 }
 
 export const setRenderer = (name: string) => set('renderer', name);

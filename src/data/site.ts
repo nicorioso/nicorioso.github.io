@@ -1,119 +1,225 @@
 /**
- * Todo el contenido del portafolio vive aquí.
+ * Todo el contenido del portafolio vive aquí, salvo los casos de estudio
+ * (`src/content/projects/`).
  *
  * `null` o lista vacía = dato pendiente. En `npm run dev` se ve como aviso; en
  * el build de producción se omite, para no publicar relleno por accidente.
  */
 import type { ImageMetadata } from 'astro';
 import type { IconName } from '../components/Icon';
+import type { Text } from '../i18n';
 import astraInicio from '../assets/proyectos/astramusic-inicio.png';
 import astraCola from '../assets/proyectos/astramusic-cola.png';
 
 export interface Project {
   name: string;
-  description: string | null;
+  description: Text | null;
+  /** Participación en el proyecto */
+  role: Text;
+  /** Versión, plataformas o licencia: solo datos comprobables */
+  status: Text;
   tech: string[];
   repo: string | null;
   url: string | null;
-  /** Texto del botón de `url`; por defecto "Abrir" */
-  urlLabel?: string;
-  /** Con capturas, el proyecto ocupa todo el ancho */
-  shots?: { src: ImageMetadata; alt: string }[];
+  /** Texto del botón de `url` */
+  urlLabel?: Text;
+  /** Nombre del caso en `src/content/projects/{en,es}/`; debe existir en ambos */
+  slug?: string;
+  shots?: { src: ImageMetadata; alt: Text }[];
   /** true = solo visible en desarrollo */
   draft?: boolean;
 }
+
+const REPO = 'https://github.com/nicorioso/PortafolioRetro';
 
 export const site = {
   /** Se dibuja como wordmark en bloque: solo letras A-Z y espacios. */
   name: 'nicorioso',
   fullName: 'Nicolas Rios Osorio',
-  description:
-    'Portafolio de Nicolas Rios Osorio, desarrollador de software full stack junior en Medellín, Colombia.',
-  role: 'Desarrollador de software full stack junior' as string | null,
-  bio: 'Trabajo con .NET, Spring Boot, React y Flutter. En mis prácticas desarrollé un módulo de reservas de viajes en ASP.NET y SQL Server, dentro de la migración de un sistema de ventas de PHP a .NET. Vivo en Medellín y busco mi primera oportunidad profesional en desarrollo web, en Colombia o en el exterior, presencial o remota.' as
-    | string
-    | null,
+  repo: REPO,
+  shader: `${REPO}/blob/main/src/background/crt-shader.frag`,
+  /** PDF dentro de `public/`, por ejemplo 'cv.pdf'. Sin datos de terceros. */
+  cv: null as string | null,
+  role: {
+    en: 'Junior full stack developer',
+    es: 'Desarrollador full stack junior',
+  } satisfies Text,
+  description: {
+    en: 'Portfolio of Nicolas Rios Osorio, a junior full stack developer in Medellín, Colombia, working with .NET, SQL Server, Spring Boot and React.',
+    es: 'Portafolio de Nicolas Rios Osorio, desarrollador full stack junior en Medellín, Colombia. Trabaja con .NET, SQL Server, Spring Boot y React.',
+  } satisfies Text,
+  bio: {
+    en: 'I build web applications with .NET, SQL Server, Spring Boot and React. During my internship at Aviatur I developed a travel booking module as part of a sales system migration from PHP to .NET.',
+    es: 'Desarrollo aplicaciones web con .NET, SQL Server, Spring Boot y React. En mis prácticas en Aviatur desarrollé un módulo de reservas de viajes, dentro de la migración de un sistema de ventas de PHP a .NET.',
+  } satisfies Text,
+  about: {
+    en: 'A static site inspired by the Omarchy desktop: tiled windows, square corners and a CRT background written in GLSL that changes tone with each section. The animation stops when the tab is hidden, when paused, or when your system asks for reduced motion.',
+    es: 'Un sitio estático inspirado en el escritorio Omarchy: ventanas en mosaico, esquinas rectas y un fondo CRT escrito en GLSL que cambia de tono con cada sección. La animación se detiene si la pestaña está oculta, si la pausas o si tu sistema pide menos movimiento.',
+  } satisfies Text,
+  aboutTech: ['Astro', 'Preact', 'TypeScript', 'GLSL'],
 };
 
+/** Lo que un reclutador filtra primero. */
+export const status: { label: Text; value: Text }[] = [
+  {
+    label: { en: 'looking for', es: 'busco' },
+    value: { en: 'first professional role', es: 'primer empleo profesional' },
+  },
+  {
+    label: { en: 'mode', es: 'modalidad' },
+    value: { en: 'on-site or remote', es: 'presencial o remota' },
+  },
+  {
+    label: { en: 'based in', es: 'ubicación' },
+    value: { en: 'Medellín, CO (UTC-5)', es: 'Medellín, CO (UTC-5)' },
+  },
+  {
+    label: { en: 'languages', es: 'idiomas' },
+    value: { en: 'Spanish, basic English', es: 'español, inglés básico' },
+  },
+];
+
+/** El primero se destaca en el inicio. */
 export const projects: Project[] = [
   {
     name: 'AstraMusic',
-    description:
-      'Reproductor de música local para Android y Linux, gratuito y de código abierto. Organiza tu biblioteca en playlists, permite reordenar la cola, crear temas propios y exportar playlists con sus audios. Sin anuncios ni suscripciones.',
-    tech: ['Flutter', 'Dart', 'Drift'],
+    description: {
+      en: 'A free, open source local music player for Android and Linux. It organizes your library into playlists, lets you reorder the queue, create your own themes and export playlists together with their audio files. No ads, no subscriptions.',
+      es: 'Reproductor de música local para Android y Linux, gratuito y de código abierto. Organiza tu biblioteca en playlists, permite reordenar la cola, crear temas propios y exportar playlists con sus audios. Sin anuncios ni suscripciones.',
+    },
+    role: { en: 'Solo project', es: 'Proyecto individual' },
+    status: { en: 'v1.3.0, MIT license', es: 'v1.3.0, licencia MIT' },
+    tech: ['Flutter', 'Dart', 'Drift', 'SQLite'],
     repo: 'https://github.com/nicorioso/AstraMusic',
     url: 'https://github.com/nicorioso/AstraMusic/releases/latest',
-    urlLabel: 'Descargar',
+    urlLabel: { en: 'Download', es: 'Descargar' },
+    slug: 'astramusic',
     shots: [
-      { src: astraInicio, alt: 'Inicio de AstraMusic con playlists y canciones añadidas recientemente' },
-      { src: astraCola, alt: 'Reproductor ampliado de AstraMusic junto a la cola de reproducción' },
+      {
+        src: astraInicio,
+        alt: {
+          en: 'AstraMusic home screen with playlists and recently added songs',
+          es: 'Inicio de AstraMusic con playlists y canciones añadidas recientemente',
+        },
+      },
+      {
+        src: astraCola,
+        alt: {
+          en: 'AstraMusic expanded player next to the playback queue',
+          es: 'Reproductor ampliado de AstraMusic junto a la cola de reproducción',
+        },
+      },
     ],
   },
   {
     name: 'Carbon',
-    description:
-      'Mi personalización de Arch Linux y Hyprland: identidad monocromática inspirada en Omarchy, esquinas cuadradas y animaciones discretas. Reúne los dotfiles con su guía de instalación y respaldo. En desarrollo.',
+    description: {
+      en: 'My Arch Linux and Hyprland setup: a monochrome identity inspired by Omarchy, with square corners and restrained animations. It gathers the dotfiles with an installation and backup guide.',
+      es: 'Mi personalización de Arch Linux y Hyprland: identidad monocromática inspirada en Omarchy, esquinas cuadradas y animaciones discretas. Reúne los dotfiles con su guía de instalación y respaldo.',
+    },
+    role: { en: 'Solo project', es: 'Proyecto individual' },
+    status: { en: 'In development', es: 'En desarrollo' },
     tech: ['Arch Linux', 'Hyprland', 'Waybar', 'Kitty'],
     repo: 'https://github.com/nicorioso/Carbon',
     url: null,
   },
-  {
-    name: 'portafolio',
-    description:
-      'Este sitio. HTML estático con un fondo CRT en GLSL que cambia de tono según la sección, y ventanas en mosaico como las de un escritorio Omarchy.',
-    tech: ['Astro', 'Preact', 'TypeScript', 'GLSL'],
-    repo: 'https://github.com/nicorioso/PortafolioRetro',
-    url: null,
-  },
 ];
 
-export const experience: { title: string; place: string; date: string; points: string[] }[] = [
+export const experience: { title: Text; place: Text; date: Text; points: Text[] }[] = [
   {
-    title: 'Desarrollador full stack (práctica SENA)',
-    place: 'Agencia de Viajes y Turismo Aviatur S.A.S.',
-    date: '2026, 6 meses',
+    title: { en: 'Full stack developer (SENA internship)', es: 'Desarrollador full stack (práctica SENA)' },
+    place: { en: 'Agencia de Viajes y Turismo Aviatur S.A.S.', es: 'Agencia de Viajes y Turismo Aviatur S.A.S.' },
+    date: { en: '2026, 6 months', es: '2026, 6 meses' },
     points: [
-      'Desarrollé un módulo de reservas de viajes con ASP.NET Framework 4.8 y SQL Server, dentro de la migración del sistema de ventas de PHP a .NET.',
-      'Implementé los procedimientos almacenados del módulo en SQL Server.',
-      'Consumí y validé APIs con Postman.',
-      'Trabajé junto a un desarrollador senior y apliqué sus revisiones de código.',
+      {
+        en: 'Developed a travel booking module with ASP.NET Framework 4.8 and SQL Server, as part of the migration of the sales system from PHP to .NET.',
+        es: 'Desarrollé un módulo de reservas de viajes con ASP.NET Framework 4.8 y SQL Server, dentro de la migración del sistema de ventas de PHP a .NET.',
+      },
+      {
+        en: 'Implemented the stored procedures for the module in SQL Server.',
+        es: 'Implementé los procedimientos almacenados del módulo en SQL Server.',
+      },
+      {
+        en: 'Consumed and validated APIs with Postman.',
+        es: 'Consumí y validé APIs con Postman.',
+      },
+      {
+        en: 'Worked alongside a senior developer and applied their code reviews.',
+        es: 'Trabajé junto a un desarrollador senior y apliqué sus revisiones de código.',
+      },
     ],
   },
   {
-    title: 'Desarrollador web',
-    place: 'Proyecto independiente',
-    date: '2025',
+    title: { en: 'Web developer', es: 'Desarrollador web' },
+    place: { en: 'Independent project', es: 'Proyecto independiente' },
+    date: { en: '2025', es: '2025' },
     points: [
-      'Desarrollé una aplicación web con React y Spring Boot para que una empresa local vendiera sus productos en línea.',
+      {
+        en: 'Developed a web application with React and Spring Boot so a local business could sell its products online.',
+        es: 'Desarrollé una aplicación web con React y Spring Boot para que una empresa local vendiera sus productos en línea.',
+      },
     ],
   },
 ];
 
-export const education: { title: string; place: string; date: string }[] = [
-  { title: 'Tecnólogo en Análisis y Desarrollo de Software', place: 'SENA, Colombia', date: '2024-2026' },
-  { title: 'Técnico en Programación de Software', place: 'SENA, Colombia', date: '2023' },
+export const education: { title: Text; place: Text; date: string }[] = [
+  {
+    title: {
+      en: 'Technologist in Software Analysis and Development',
+      es: 'Tecnólogo en Análisis y Desarrollo de Software',
+    },
+    place: { en: 'SENA, Colombia', es: 'SENA, Colombia' },
+    date: '2024-2026',
+  },
+  {
+    title: { en: 'Technician in Software Programming', es: 'Técnico en Programación de Software' },
+    place: { en: 'SENA, Colombia', es: 'SENA, Colombia' },
+    date: '2023',
+  },
 ];
 
-export const stack: { group: string; items: string[] | null }[] = [
-  { group: 'Lenguajes', items: ['C#', 'Java', 'Python', 'Dart', 'Rust', 'JavaScript', 'HTML', 'CSS'] },
-  { group: 'Frameworks', items: ['.NET', '.NET Framework 4.8', 'Blazor', 'Spring Boot', 'React', 'Flutter'] },
-  { group: 'Bases de datos', items: ['SQL Server'] },
+export const stack: { group: Text; items: string[] | Record<keyof Text, string[]> }[] = [
   {
-    group: 'Herramientas',
+    group: { en: 'Languages', es: 'Lenguajes' },
+    items: ['C#', 'Java', 'Python', 'Dart', 'Rust', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    group: { en: 'Frameworks', es: 'Frameworks' },
+    items: ['.NET', '.NET Framework 4.8', 'Blazor', 'Spring Boot', 'React', 'Flutter'],
+  },
+  { group: { en: 'Databases', es: 'Bases de datos' }, items: ['SQL Server', 'SQLite'] },
+  {
+    group: { en: 'Tools', es: 'Herramientas' },
     items: ['Linux', 'Git', 'Docker', 'Postman', 'VS Code', 'Visual Studio', 'Codex', 'Claude Code'],
   },
-  { group: 'Idiomas', items: ['Español (nativo)', 'Inglés (básico)'] },
+  {
+    group: { en: 'Spoken', es: 'Idiomas' },
+    items: { en: ['Spanish (native)', 'English (basic)'], es: ['Español (nativo)', 'Inglés (básico)'] },
+  },
 ];
 
 /** `text` es lo que se lee; `href`, el destino (para correo, `mailto:...`). */
-export const links: { label: string; icon: IconName; text: string; href: string | null }[] = [
-  { label: 'Correo', icon: 'mail', text: 'nicorioso@gmail.com', href: 'mailto:nicorioso@gmail.com' },
-  { label: 'WhatsApp', icon: 'chat', text: '+57 321 873 8945', href: 'https://wa.me/573218738945' },
-  { label: 'GitHub', icon: 'code', text: 'nicorioso', href: 'https://github.com/nicorioso' },
+export const links: { label: Text; icon: IconName; text: string; href: string | null }[] = [
   {
-    label: 'LinkedIn',
+    label: { en: 'Email', es: 'Correo' },
+    icon: 'mail',
+    text: 'nicorioso@gmail.com',
+    href: 'mailto:nicorioso@gmail.com',
+  },
+  {
+    label: { en: 'WhatsApp', es: 'WhatsApp' },
+    icon: 'chat',
+    text: '+57 321 873 8945',
+    href: 'https://wa.me/573218738945',
+  },
+  { label: { en: 'GitHub', es: 'GitHub' }, icon: 'code', text: 'nicorioso', href: 'https://github.com/nicorioso' },
+  {
+    label: { en: 'LinkedIn', es: 'LinkedIn' },
     icon: 'link',
     text: 'Nicolas Rios Osorio',
     href: 'https://www.linkedin.com/in/nicol%C3%A1s-r%C3%ADos-osorio-882556287',
   },
 ];
+
+/** Perfiles públicos que identifican a la misma persona en los datos estructurados. */
+export const profiles = links.flatMap((l) => (l.icon === 'code' || l.icon === 'link') && l.href ? [l.href] : []);

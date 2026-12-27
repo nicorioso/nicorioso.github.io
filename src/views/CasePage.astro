@@ -1,0 +1,47 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WindowCard from '../components/WindowCard';
+import ProjectActions from '../components/ProjectActions.astro';
+import Shots from '../components/Shots.astro';
+import { site, type Project } from '../data/site';
+import { path, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+const { lang, project: p } = Astro.props;
+const t = ui[lang];
+
+const entry = await getEntry('projects', `${lang}/${p.slug}`);
+if (!entry) throw new Error(`Falta el caso src/content/projects/${lang}/${p.slug}.md`);
+const { Content } = await render(entry);
+---
+<BaseLayout
+  lang={lang}
+  title={`${p.name} | ${site.fullName}`}
+  description={entry.data.description}
+  route={`projects/${p.slug}/`}
+>
+  {/* Mismo id que en el inicio: la barra marca "proyectos" y el fondo usa su tono. */}
+  <section id="projects" class="space" data-tone="deep" data-intensity="0.7" aria-labelledby="t-case">
+    <h1 id="t-case" class="space-title">{p.name}</h1>
+    <div class="tiles tiles-cv">
+      <WindowCard title={t.caseStudy.toLowerCase()}>
+        {p.description && <p class="prose">{p.description[lang]}</p>}
+        {p.shots && <Shots shots={p.shots} lang={lang} />}
+        <div class="case"><Content /></div>
+        <div class="actions"><a class="action" href={`${path(lang)}#projects`}>{t.allProjects}</a></div>
+      </WindowCard>
+      <WindowCard title={t.details} class="is-aside">
+        <dl class="readout">
+          <div><dt>{t.role}</dt><dd>{p.role[lang]}</dd></div>
+          <div><dt>{t.release}</dt><dd>{p.status[lang]}</dd></div>
+          <div><dt>{t.stack}</dt><dd>{p.tech.join(', ')}</dd></div>
+        </dl>
+        <ProjectActions project={p} lang={lang} />
+      </WindowCard>
+    </div>
+  </section>
+</BaseLayout>

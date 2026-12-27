@@ -1,0 +1,8 @@
+---
+import CasePage from '../../views/CasePage.astro';
+import { projects } from '../../data/site';
+
+export const getStaticPaths = () =>
+  projects.flatMap((project) => (project.slug ? [{ params: { slug: project.slug }, props: { project } }] : []));
+---
+<CasePage lang="en" project={Astro.props.project} />

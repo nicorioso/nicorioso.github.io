@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   image-rendering: pixelated;
 }
 
+.desktop:focus { outline: none; }
 .desktop {
   position: relative;
   z-index: 1;
@@ -104,6 +105,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .bar :focus-visible { outline-offset: -2px; }
 .bar-num { color: var(--dim); }
+.bar-label { white-space: nowrap; }
 
 .bar a:hover,
 .bar button:hover { background: var(--panel); }
@@ -176,6 +178,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .space + .space { padding-top: clamp(3rem, 10vh, 7rem); }
 .space:last-of-type { min-height: calc(100svh - var(--bar-h) - var(--gap) * 2); }
 
+.space-title::first-letter { text-transform: uppercase; }
 .space-title {
   width: fit-content;
   padding-inline: 1ch;
@@ -193,8 +196,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .tiles-home { grid-template: 1fr auto / minmax(0, 2.2fr) minmax(19rem, 1fr); }
   .tiles-home > .is-master { grid-row: 1 / -1; }
 
-  .tiles-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tiles-projects > .is-wide { grid-column: 1 / -1; }
   .tiles-cv { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
 }
 
@@ -239,12 +240,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 700;
   text-decoration: none;
 }
+.action.is-primary { background: var(--accent); color: var(--surface); }
 .action:hover { background: var(--accent); color: var(--surface); }
+/* El principal ya está relleno: al pasar por encima se invierte. */
+.action.is-primary:hover { background: var(--panel); color: var(--accent); }
 .action:active { transform: translateY(2px); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--gap); }
 
 /* Ventana sin fondo: deja ver el shader bajo los datos. */
-.is-screen { min-height: 20rem; }
+@media (min-width: 60rem) { .is-screen { min-height: 20rem; } }
+/* Repite el primer proyecto: en una columna solo alejaría la lista. */
+@media (max-width: 59.99rem) { .is-featured { display: none; } }
+.dim { color: var(--dim); }
 .is-screen::before { background: none; }
 .is-screen .win-body { padding: 0 var(--border) var(--border); }
 .is-screen .readout {
@@ -263,7 +270,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .readout dd { text-align: right; }
 
 .themes { margin-inline: -1ch; }
-.themes button {
+.themes button,
+.toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -273,7 +281,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding-inline: 1ch;
   text-align: left;
 }
-.themes button:hover { background: var(--surface); }
+.toggle { width: auto; margin-inline: -1ch; border-top: 1px solid var(--line); }
+.toggle span { color: var(--accent); font-weight: 700; }
+.themes button:hover,
+.toggle:hover { background: var(--surface); }
 .themes button[aria-pressed='true'] { background: var(--accent); color: var(--surface); }
 
 /* data-theme en la muestra redefine las variables con la paleta de cada tema */
@@ -282,7 +293,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- proyectos, stack, contacto ---------- */
 .tech { display: flex; flex-wrap: wrap; gap: 0 2ch; color: var(--dim); }
-.tiles-projects .actions { margin-top: auto; }
 
 .shots { display: grid; gap: var(--gap); }
 .shots img {
@@ -292,6 +302,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: var(--border) solid var(--line);
 }
 @media (min-width: 40rem) { .shots { grid-template-columns: 1fr 1fr; } }
+/* En una columna la captura completa sería ilegible: se muestra un recorte mayor. */
+@media (max-width: 39.99rem) {
+  .shots img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left; }
+}
+
+/* ---------- caso de estudio ---------- */
+.is-aside { align-self: start; }
+.case { display: grid; gap: 1rem; max-width: 70ch; }
+.case h2 { margin-top: 1.5rem; font-size: var(--text-lg); font-weight: 700; color: var(--accent); }
+.case h3 { margin-top: 0.5rem; font-weight: 700; }
+.case ul { display: grid; gap: 0.5rem; }
+.case li { position: relative; padding-left: 2ch; }
+.case li::before { content: '-'; position: absolute; left: 0; color: var(--accent); }
+.case code { padding-inline: 0.5ch; background: var(--surface); font: inherit; }
 
 .entry + .entry { padding-top: 1rem; border-top: 1px solid var(--line); }
 .entry h3 { font-weight: 700; }
@@ -335,22 +359,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 /* ---------- móvil ---------- */
+/* Dos filas: herramientas arriba y todas las secciones con su nombre debajo. */
 @media (max-width: 52rem) {
-  .bar { grid-template-columns: 1fr auto; }
-  .bar-clock, .bar-theme { display: none; }
-  .bar a, .bar button { min-width: 2.25rem; padding-inline: 1ch; }
-  .bar a:not([aria-current]) .bar-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  :root { --bar-h: 5rem; }
+  .bar { grid-template: 2.25rem 1fr / 1fr auto; }
+  .bar nav { grid-area: 2 / 1 / 3 / -1; min-width: 0; }
+  .bar-clock { grid-area: 1 / 1; padding-inline: var(--gap); }
+  .bar-tools { grid-area: 1 / 2; }
+  .bar-num { display: none; }
+  .bar-spaces li { flex: 1 0 auto; }
+  .bar-spaces a {
+    min-width: 0;
+    padding-inline: 0.25rem;
+    font-size: clamp(0.6875rem, 3.2vw, var(--text-sm));
   }
-}
-
-/* Muy estrecho: el tema se cambia desde su ventana en Inicio */
-@media (max-width: 22rem) {
-  .bar button:has(.bar-theme) { display: none; }
 }
 
 /* ---------- movimiento ---------- */

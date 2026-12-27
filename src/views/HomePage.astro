@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WindowCard from '../components/WindowCard';
+import Wordmark from '../components/Wordmark.astro';
+import Pending from '../components/Pending.astro';
+import ProjectActions from '../components/ProjectActions.astro';
+import Shots from '../components/Shots.astro';
+import SystemPanel from '../components/SystemPanel.astro';
+import Icon from '../components/Icon';
+import { site, status, projects, experience, education, stack, links, profiles } from '../data/site';
+import { asset, path, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+// En producción solo se publica lo que está completo.
+const dev = import.meta.env.DEV;
+const shownProjects = projects.filter((p) => dev || !p.draft);
+const shownLinks = links.filter((l) => dev || l.href);
+const featured = shownProjects.find((p) => p.slug);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  inLanguage: lang,
+  mainEntity: {
+    '@type': 'Person',
+    name: site.fullName,
+    alternateName: site.name,
+    jobTitle: site.role[lang],
+    description: site.description[lang],
+    url: new URL(path('en'), Astro.site).href,
+    address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressCountry: 'CO' },
+    sameAs: profiles,
+  },
+};
+---
+<BaseLayout lang={lang} title={`${site.fullName} | ${site.role[lang]}`} description={site.description[lang]} jsonLd={jsonLd}>
+  <section id="home" class="space tiles tiles-home" data-tone="accent" data-intensity="0.85">
+    <WindowCard title={t.home} class="is-master">
+      <h1>
+        <Wordmark text={site.name} />
+        <span class="full-name">{site.fullName}</span>
+      </h1>
+      <p class="role">{site.role[lang]}</p>
+      <p class="prose">{site.bio[lang]}</p>
+      <div class="actions">
+        <a class="action is-primary" href="#projects">{t.viewProjects}</a>
+        <a class="action" href="#contact">{t.contactMe}</a>
+        {site.cv && <a class="action" href={asset(site.cv)}>{t.downloadCv}</a>}
+      </div>
+      {!site.cv && <Pending what="site.cv, PDF sin datos de terceros" />}
+      <p class="prompt" aria-hidden="true">{site.name} ~ $ <span class="cursor"></span></p>
+    </WindowCard>
+
+    <WindowCard title={t.status} class="is-screen">
+      <dl class="readout">
+        {status.map((s) => <div><dt>{s.label[lang]}</dt><dd>{s.value[lang]}</dd></div>)}
+      </dl>
+    </WindowCard>
+
+    {featured && (
+      <WindowCard title={t.featured} class="is-featured">
+        <p><b>{featured.name}</b><br /><span class="dim">{featured.tech.join(', ')}</span></p>
+        <div class="actions">
+          <a class="action" href={path(lang, `projects/${featured.slug}/`)}>{t.caseStudy} <span class="sr-only">{featured.name}</span></a>
+        </div>
+      </WindowCard>
+    )}
+  </section>
+
+  <section id="projects" class="space" data-tone="deep" data-intensity="0.7" aria-labelledby="t-projects">
+    <h2 id="t-projects" class="space-title">{t.projects}</h2>
+    <div class="tiles">
+      {shownProjects.map((p) => (
+        <WindowCard title={p.name} heading={3} meta={p.status[lang]}>
+          {p.shots && <Shots shots={p.shots} lang={lang} />}
+          {p.description ? <p class="prose">{p.description[lang]}</p> : <Pending what="description" />}
+          <ul class="tech"><li>{p.role[lang]}</li>{p.tech.map((i) => <li>{i}</li>)}</ul>
+          <ProjectActions project={p} lang={lang} showCase />
+        </WindowCard>
+      ))}
+    </div>
+  </section>
+
+  <section id="experience" class="space" data-tone="hot" data-intensity="0.6" aria-labelledby="t-experience">
+    <h2 id="t-experience" class="space-title">{t.experience}</h2>
+    <div class="tiles tiles-cv">
+      <WindowCard title={t.work}>
+        {experience.map((e) => (
+          <div class="entry">
+            <h3>{e.title[lang]}</h3>
+            <p class="entry-meta">{e.place[lang]}, {e.date[lang]}</p>
+            <ul class="points">{e.points.map((point) => <li>{point[lang]}</li>)}</ul>
+          </div>
+        ))}
+      </WindowCard>
+      <WindowCard title={t.education}>
+        {education.map((e) => (
+          <div class="entry">
+            <h3>{e.title[lang]}</h3>
+            <p class="entry-meta">{e.place[lang]}, {e.date}</p>
+          </div>
+        ))}
+      </WindowCard>
+    </div>
+  </section>
+
+  <section id="stack" class="space" data-tone="cool" data-intensity="0.75" aria-labelledby="t-stack">
+    <h2 id="t-stack" class="space-title">{t.stack}</h2>
+    <WindowCard title={t.tools}>
+      <dl>
+        {stack.map((s) => (
+          <div class="stack-row">
+            <dt>{s.group[lang]}</dt>
+            <dd><ul>{(Array.isArray(s.items) ? s.items : s.items[lang]).map((i) => <li>{i}</li>)}</ul></dd>
+          </div>
+        ))}
+      </dl>
+    </WindowCard>
+  </section>
+
+  <section id="contact" class="space" data-tone="accent" data-intensity="0.7" aria-labelledby="t-contact">
+    <h2 id="t-contact" class="space-title">{t.contact}</h2>
+    <WindowCard title={t.links}>
+      <ul class="contact">
+        {shownLinks.map((l) => (
+          <li>
+            {l.href ? (
+              <a href={l.href}><Icon name={l.icon} /><b>{l.label[lang]}</b>{l.text}</a>
+            ) : (
+              <span class="row"><Icon name={l.icon} /><b>{l.label[lang]}</b><Pending what="href" /></span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </WindowCard>
+  </section>
+
+  <section id="system" class="space" data-tone="deep" data-intensity="0.85" aria-labelledby="t-system">
+    <h2 id="t-system" class="space-title">{t.system}</h2>
+    <SystemPanel lang={lang} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/site';
+import type { Lang } from '../i18n';
+
+interface Props {
+  shots: NonNullable<Project['shots']>;
+  lang: Lang;
+}
+const { shots, lang } = Astro.props;
+---
+{/* En móvil se recortan a 4:3, así que la imagen se dibuja más ancha que su caja. */}
+<div class="shots">
+  {shots.map((s) => (
+    <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 42rem, (min-width: 40rem) 46vw, 130vw" quality={80} />
+  ))}
+</div>

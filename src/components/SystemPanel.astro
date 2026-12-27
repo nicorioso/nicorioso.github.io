@@ -1,0 +1,89 @@
+---
+/** El propio sitio como proyecto: datos en vivo, temas y atajos. */
+import WindowCard from './WindowCard';
+import Icon from './Icon';
+import { THEMES } from '../lib/desktop';
+import { site } from '../data/site';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="tiles tiles-cv">
+  <WindowCard title={t.about}>
+    <p class="prose">{site.about[lang]}</p>
+    <ul class="tech">{site.aboutTech.map((i) => <li>{i}</li>)}</ul>
+    <dl class="readout">
+      <div><dt>{t.background}</dt><dd data-read="renderer">CSS</dd></div>
+      <div><dt>{t.animation}</dt><dd data-read="motion" data-on={t.on} data-off={t.off}>-</dd></div>
+      <div><dt>{t.weight}</dt><dd data-read="weight">-</dd></div>
+      <div><dt>{t.viewport}</dt><dd data-read="size">-</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="action" href={site.repo}>{t.source}<Icon name="code" /></a>
+      <a class="action" href={site.shader}>{t.shader}<Icon name="code" /></a>
+    </div>
+  </WindowCard>
+
+  <WindowCard title={t.settings}>
+    <ul class="themes">
+      {THEMES.map((theme) => (
+        <li>
+          <button type="button" data-set-theme={theme} aria-pressed={theme === THEMES[0] ? 'true' : 'false'}>
+            {theme}
+            <span class="swatch" data-theme={theme} aria-hidden="true">
+              {['bg', 'line', 'cool', 'deep', 'accent', 'hot'].map((c) => <i style={`background:var(--${c})`} />)}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="toggle" data-toggle-keys aria-pressed="true">
+      {t.shortcuts}
+      <span data-read="keys" data-on={t.enabled} data-off={t.disabled} aria-hidden="true">{t.enabled}</span>
+    </button>
+  </WindowCard>
+</div>
+
+<script>
+  import {
+    areKeysOn, getRenderer, getTheme, isMotionOn, onDesktopChange, setKeys, setTheme, type Theme,
+  } from '../lib/desktop';
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
+  const keys = document.querySelector<HTMLButtonElement>('[data-toggle-keys]')!;
+  const read = (key: string) => document.querySelector<HTMLElement>(`[data-read="${key}"]`)!;
+  const flag = (key: string, on: boolean) => {
+    const el = read(key);
+    el.textContent = (on ? el.dataset.on : el.dataset.off) ?? '';
+  };
+
+  /** Tamaño comprimido de todo lo cargado; también cuenta lo que vino de caché. */
+  function pageWeight() {
+    const entries = [
+      ...performance.getEntriesByType('navigation'),
+      ...performance.getEntriesByType('resource'),
+    ] as PerformanceResourceTiming[];
+    return `${Math.round(entries.reduce((sum, e) => sum + e.encodedBodySize, 0) / 1024)} KB`;
+  }
+
+  function render() {
+    read('renderer').textContent = getRenderer() || 'CSS';
+    read('size').textContent = `${innerWidth} x ${innerHeight}`;
+    read('weight').textContent = pageWeight();
+    flag('motion', isMotionOn());
+    flag('keys', areKeysOn());
+    keys.setAttribute('aria-pressed', String(areKeysOn()));
+    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.setTheme === getTheme()));
+  }
+
+  for (const b of buttons) b.addEventListener('click', () => setTheme(b.dataset.setTheme as Theme));
+  keys.addEventListener('click', () => setKeys(!areKeysOn()));
+  addEventListener('resize', render);
+  addEventListener('load', render);
+  onDesktopChange(render);
+  render();
+</script>
