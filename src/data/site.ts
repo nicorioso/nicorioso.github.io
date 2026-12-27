@@ -10,6 +10,8 @@ import type { IconName } from '../components/Icon';
 import type { Text } from '../i18n';
 import astraInicio from '../assets/proyectos/astramusic-inicio.png';
 import astraCola from '../assets/proyectos/astramusic-cola.png';
+import techcolCatalogo from '../assets/proyectos/techcol-catalogo.png';
+import techcolAdmin from '../assets/proyectos/techcol-admin.png';
 
 export interface Project {
   name: string;
@@ -19,7 +21,8 @@ export interface Project {
   /** Versión, plataformas o licencia: solo datos comprobables */
   status: Text;
   tech: string[];
-  repo: string | null;
+  /** `label` distingue los repositorios cuando hay más de uno */
+  repos: { href: string; label?: string }[];
   url: string | null;
   /** Texto del botón de `url` */
   urlLabel?: Text;
@@ -55,8 +58,8 @@ export const site = {
   } satisfies Text,
   /** La prueba: cada tecnología, junto a lo que se hizo con ella. */
   bio: {
-    en: 'I have worked with .NET and SQL Server on a sales system migration at Aviatur, with React and Spring Boot on an online store for a local business, and with Flutter on AstraMusic, my own music player. If you need a junior developer who adapts to the stack and learns from code reviews, let’s talk.',
-    es: 'He trabajado con .NET y SQL Server en la migración de un sistema de ventas en Aviatur, con React y Spring Boot en una tienda en línea para una empresa local, y con Flutter en AstraMusic, mi reproductor de música. Si buscas un desarrollador junior que se adapte al stack y aprenda de las revisiones de código, hablemos.',
+    en: 'I have worked with .NET and SQL Server on a sales system migration at Aviatur, with Spring Boot and React on TechCol, an online store built as a team, and with Flutter on AstraMusic, my own music player. If you need a junior developer who adapts to the stack and learns from code reviews, let’s talk.',
+    es: 'He trabajado con .NET y SQL Server en la migración de un sistema de ventas en Aviatur, con Spring Boot y React en TechCol, tienda en línea hecha en equipo, y con Flutter en AstraMusic, mi reproductor de música. Si buscas un desarrollador junior que se adapte al stack y aprenda de las revisiones de código, hablemos.',
   } satisfies Text,
   about: {
     en: 'A static site inspired by the Omarchy desktop: tiled windows, square corners and a CRT background written in GLSL that changes tone with each section. The animation stops when the tab is hidden, when paused, or when your system asks for reduced motion.',
@@ -88,6 +91,38 @@ export const status: { label: Text; value: Text }[] = [
 /** El primero se destaca en el inicio. */
 export const projects: Project[] = [
   {
+    name: 'TechCol',
+    description: {
+      en: 'An online store for computer components, with a public catalog, two-step sign-in, a cart, PayPal sandbox payments and an administration panel. I worked mainly on the backend.',
+      es: 'Tienda en línea de componentes de computador, con catálogo público, acceso en dos pasos, carrito, pagos de prueba con PayPal y panel de administración. Trabajé sobre todo en el backend.',
+    },
+    role: { en: 'Team project, mainly backend', es: 'Proyecto en equipo, sobre todo backend' },
+    status: { en: '2025-2026', es: '2025-2026' },
+    tech: ['Java', 'Spring Boot', 'MySQL', 'React', 'Docker'],
+    repos: [
+      { href: 'https://github.com/nicorioso/Backend_TechCol', label: 'Backend' },
+      { href: 'https://github.com/nicorioso/frontend_TechCol', label: 'Frontend' },
+    ],
+    url: null,
+    slug: 'techcol',
+    shots: [
+      {
+        src: techcolCatalogo,
+        alt: {
+          en: 'TechCol catalog with search, filters and three computer components',
+          es: 'Catálogo de TechCol con búsqueda, filtros y tres componentes de computador',
+        },
+      },
+      {
+        src: techcolAdmin,
+        alt: {
+          en: 'TechCol administration panel listing products with price and stock',
+          es: 'Panel de administración de TechCol con la lista de productos, precios y existencias',
+        },
+      },
+    ],
+  },
+  {
     name: 'AstraMusic',
     description: {
       en: 'A free, open source local music player for Android and Linux. It organizes your library into playlists, lets you reorder the queue, create your own themes and export playlists together with their audio files. No ads, no subscriptions.',
@@ -96,7 +131,7 @@ export const projects: Project[] = [
     role: { en: 'Solo project', es: 'Proyecto individual' },
     status: { en: 'v1.3.0, MIT license', es: 'v1.3.0, licencia MIT' },
     tech: ['Flutter', 'Dart', 'Drift', 'SQLite'],
-    repo: 'https://github.com/nicorioso/AstraMusic',
+    repos: [{ href: 'https://github.com/nicorioso/AstraMusic' }],
     url: 'https://github.com/nicorioso/AstraMusic/releases/latest',
     urlLabel: { en: 'Download', es: 'Descargar' },
     slug: 'astramusic',
@@ -126,7 +161,7 @@ export const projects: Project[] = [
     role: { en: 'Solo project', es: 'Proyecto individual' },
     status: { en: 'In development', es: 'En desarrollo' },
     tech: ['Arch Linux', 'Hyprland', 'Waybar', 'Kitty'],
-    repo: 'https://github.com/nicorioso/Carbon',
+    repos: [{ href: 'https://github.com/nicorioso/Carbon' }],
     url: null,
   },
 ];
@@ -157,12 +192,16 @@ export const experience: { title: Text; place: Text; date: Text; points: Text[] 
   },
   {
     title: { en: 'Web developer', es: 'Desarrollador web' },
-    place: { en: 'Independent project', es: 'Proyecto independiente' },
-    date: { en: '2025', es: '2025' },
+    place: { en: 'TechCol, team project', es: 'TechCol, proyecto en equipo' },
+    date: { en: '2025-2026', es: '2025-2026' },
     points: [
       {
-        en: 'Developed a web application with React and Spring Boot so a local business could sell its products online.',
-        es: 'Desarrollé una aplicación web con React y Spring Boot para que una empresa local vendiera sus productos en línea.',
+        en: 'Developed, as part of a team, an online store for computer components with Spring Boot and React.',
+        es: 'Desarrollé en equipo una tienda en línea de componentes de computador con Spring Boot y React.',
+      },
+      {
+        en: 'Worked mainly on the backend: PayPal sandbox payments, email and SMS verification codes, and session tokens.',
+        es: 'Trabajé sobre todo en el backend: pagos de prueba con PayPal, códigos de verificación por correo y SMS, y tokens de sesión.',
       },
     ],
   },
@@ -193,7 +232,7 @@ export const stack: { group: Text; items: string[] | Record<keyof Text, string[]
     group: { en: 'Frameworks', es: 'Frameworks' },
     items: ['.NET', '.NET Framework 4.8', 'Blazor', 'Spring Boot', 'React', 'Flutter'],
   },
-  { group: { en: 'Databases', es: 'Bases de datos' }, items: ['SQL Server', 'SQLite'] },
+  { group: { en: 'Databases', es: 'Bases de datos' }, items: ['SQL Server', 'MySQL', 'SQLite'] },
   {
     group: { en: 'Tools', es: 'Herramientas' },
     items: ['Linux', 'Git', 'Docker', 'Postman', 'VS Code', 'Visual Studio', 'Codex', 'Claude Code'],

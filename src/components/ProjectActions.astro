@@ -12,7 +12,7 @@ interface Props {
 const { project: p, lang, showCase = false } = Astro.props;
 const t = ui[lang];
 ---
-{((showCase && p.slug) || p.url || p.repo) && (
+{((showCase && p.slug) || p.url || p.repos.length > 0) && (
   <div class="actions">
     {showCase && p.slug && (
       <a class="action" href={path(lang, `projects/${p.slug}/`)}>{t.caseStudy} <span class="sr-only">{p.name}</span></a>
@@ -20,8 +20,8 @@ const t = ui[lang];
     {p.url && (
       <a class="action" href={p.url}>{p.urlLabel?.[lang] ?? p.name} <span class="sr-only">{p.name}</span><Icon name="link" /></a>
     )}
-    {p.repo && (
-      <a class="action" href={p.repo}>{t.code} <span class="sr-only">{t.codeOf} {p.name}</span><Icon name="code" /></a>
-    )}
+    {p.repos.map((r) => (
+      <a class="action" href={r.href}>{r.label ?? t.code} <span class="sr-only">{t.codeOf} {p.name}</span><Icon name="code" /></a>
+    ))}
   </div>
 )}
