@@ -1,0 +1,7 @@
+---
+/** Aviso de dato sin rellenar. Solo existe en desarrollo. */
+interface Props {
+  what: string;
+}
+---
+{import.meta.env.DEV && <span class="pending">pendiente: {Astro.props.what}</span>}

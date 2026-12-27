@@ -1,0 +1,58 @@
+---
+import fontUrl from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+import '../styles/tokens.css';
+import '../styles/retro-dom.css';
+import BgCanvas from '../background/BgCanvas.astro';
+import NavbarTui from '../components/NavbarTui';
+import { THEMES } from '../lib/desktop';
+
+interface Props {
+  title: string;
+  description: string;
+  sections: { id: string; label: string }[];
+}
+const { title, description, sections } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const fontFace = `@font-face{font-family:'JetBrains Mono Variable';font-weight:100 800;font-display:swap;src:url(${fontUrl}) format('woff2')}`;
+---
+<!doctype html>
+<html lang="es" data-theme={THEMES[0]} data-themes={THEMES.join(' ')}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="preload" as="font" type="font/woff2" href={fontUrl} crossorigin />
+    <style is:inline set:html={fontFace}></style>
+    <script is:inline>
+      // Antes del primer pintado: evita el parpadeo de tema y respeta reduced-motion.
+      (() => {
+        const el = document.documentElement;
+        let theme, motion;
+        try {
+          theme = localStorage.getItem('theme');
+          motion = localStorage.getItem('motion');
+        } catch {}
+        if (el.dataset.themes.split(' ').includes(theme)) el.dataset.theme = theme;
+        el.dataset.motion =
+          motion || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href={`#${sections[1]?.id ?? sections[0]?.id}`}>Saltar al contenido</a>
+    <BgCanvas />
+    <NavbarTui sections={sections} client:idle />
+    <main class="desktop"><slot /></main>
+    <script>
+      import { watchSections } from '../lib/desktop';
+      watchSections();
+    </script>
+  </body>
+</html>

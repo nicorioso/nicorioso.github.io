@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env*
+.DS_Store
+
+# Datos personales y resúmenes de proyectos: nunca se suben
+/privado/

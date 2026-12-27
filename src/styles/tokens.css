@@ -1,0 +1,58 @@
+/* Paletas tomadas de los temas de Omarchy. --dim se aclara donde el original
+   no llega a contraste AA. El shader lee estas mismas variables: usar hex de 6 dígitos. */
+:root,
+[data-theme='retro-82'] {
+  --bg: #05182e;
+  --surface: #031222;
+  --line: #2a6b78;
+  --fg: #f6dcac;
+  --dim: #8cbfb8;
+  --accent: #faa968;
+  --cool: #3f8f8a;
+  --deep: #028391;
+  --hot: #f85525;
+}
+
+[data-theme='starship'] {
+  --bg: #1c1c1e;
+  --surface: #161618;
+  --line: #5c5c61;
+  --fg: #f5f5f7;
+  --dim: #a3a3a8;
+  --accent: #ff9f0a;
+  --cool: #8fb8de;
+  --deep: #a6dcef;
+  --hot: #ff6a3d;
+}
+
+[data-theme='tokyo-night'] {
+  --bg: #1a1b26;
+  --surface: #13141c;
+  --line: #414868;
+  --fg: #c0caf5;
+  --dim: #8f99c4;
+  --accent: #7aa2f7;
+  --cool: #449dab;
+  --deep: #ad8ee6;
+  --hot: #f7768e;
+}
+
+:root {
+  color-scheme: dark;
+
+  --font: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+    'DejaVu Sans Mono', monospace;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+
+  --gap: 0.75rem;
+  --pad: clamp(1rem, 2.4vw, 2rem);
+  --bar-h: 2.75rem;
+  --border: 2px;
+
+  --t-fast: 80ms;
+  --t-mid: 160ms;
+  --t-slow: 220ms;
+  --snap: steps(3, end);
+}
