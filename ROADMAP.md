@@ -4,8 +4,6 @@ Tareas aplazadas, por prioridad. Las reglas del proyecto están en [AGENTS.md](A
 
 ## Necesita al propietario
 
-- [ ] **Dominio:** renombrar el repositorio a `nicorioso.github.io` en GitHub y
-      actualizar el remoto local. Después, cambiar `REPO` en `src/data/site.ts`.
 - [ ] **CV:** crear un PDF público sin datos de terceros (la referencia laboral
       incluye teléfono y correo) y con la dirección nueva. Se guarda en `public/` y
       se declara en `site.cv`.

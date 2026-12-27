@@ -30,7 +30,7 @@ export interface Project {
   draft?: boolean;
 }
 
-const REPO = 'https://github.com/nicorioso/PortafolioRetro';
+const REPO = 'https://github.com/nicorioso/nicorioso.github.io';
 
 export const site = {
   /** Se dibuja como wordmark en bloque: solo letras A-Z y espacios. */
