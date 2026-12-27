@@ -2,7 +2,8 @@
  * Estado compartido del "escritorio": tema, movimiento, sección y renderer.
  * Vive en los data-* de <html>, así CSS, islas y shader leen la misma fuente.
  */
-export const THEMES = ['retro-82', 'starship', 'tokyo-night'] as const;
+/** El primero es el predeterminado. */
+export const THEMES = ['starship', 'retro-82', 'tokyo-night'] as const;
 export type Theme = (typeof THEMES)[number];
 
 const EVENT = 'desktop:change';

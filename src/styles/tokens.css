@@ -1,22 +1,11 @@
 /* Paletas tomadas de los temas de Omarchy. --dim se aclara donde el original
    no llega a contraste AA. El shader lee estas mismas variables: usar hex de 6 dígitos. */
 :root,
-[data-theme='retro-82'] {
-  --bg: #05182e;
-  --surface: #031222;
-  --line: #2a6b78;
-  --fg: #f6dcac;
-  --dim: #8cbfb8;
-  --accent: #faa968;
-  --cool: #3f8f8a;
-  --deep: #028391;
-  --hot: #f85525;
-}
-
 [data-theme='starship'] {
   --bg: #1c1c1e;
   --surface: #161618;
-  --line: #5c5c61;
+  --panel: #2c2c2e;
+  --line: #707076;
   --fg: #f5f5f7;
   --dim: #a3a3a8;
   --accent: #ff9f0a;
@@ -25,10 +14,24 @@
   --hot: #ff6a3d;
 }
 
+[data-theme='retro-82'] {
+  --bg: #05182e;
+  --surface: #031222;
+  --panel: #0c2b49;
+  --line: #3a8494;
+  --fg: #f6dcac;
+  --dim: #8cbfb8;
+  --accent: #faa968;
+  --cool: #3f8f8a;
+  --deep: #028391;
+  --hot: #f85525;
+}
+
 [data-theme='tokyo-night'] {
   --bg: #1a1b26;
   --surface: #13141c;
-  --line: #414868;
+  --panel: #262b40;
+  --line: #5d6794;
   --fg: #c0caf5;
   --dim: #8f99c4;
   --accent: #7aa2f7;

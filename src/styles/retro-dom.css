@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .bar-num { color: var(--dim); }
 
 .bar a:hover,
-.bar button:hover { background: var(--line); }
+.bar button:hover { background: var(--panel); }
 .bar a:hover .bar-num { color: inherit; }
 
 .bar a[aria-current] { background: var(--accent); color: var(--surface); }
@@ -128,7 +128,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute;
   inset: var(--half) 0 0;
   z-index: -1;
-  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  background: var(--panel);
   border: var(--border) solid var(--edge);
   border-top: 0;
 }
@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Fondo opaco, como una celda de terminal: la trama no compite con el texto. */
 .win-title,
 .win-meta,
-.space-title { background: var(--bg); }
+.space-title { background: var(--panel); }
 .win-title,
 .win-meta { padding-block: 0.2rem; }
 .win-title { font-weight: 700; }
@@ -243,7 +243,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .is-screen .readout {
   margin-top: calc(var(--half) * -1 + var(--border));
   padding: calc(var(--pad) + 0.25rem) var(--pad) 1rem;
-  background: var(--surface);
+  background: var(--panel);
 }
 .is-screen .win-bar { position: relative; z-index: 1; }
 
@@ -266,7 +266,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding-inline: 1ch;
   text-align: left;
 }
-.themes button:hover { background: var(--line); }
+.themes button:hover { background: var(--surface); }
 .themes button[aria-pressed='true'] { background: var(--accent); color: var(--surface); }
 
 /* data-theme en la muestra redefine las variables con la paleta de cada tema */
