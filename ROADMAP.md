@@ -16,6 +16,8 @@ Tareas aplazadas, por prioridad. Las reglas del proyecto están en [AGENTS.md](A
 
 - [ ] **MDA_project:** aplazado. Añadirlo con capturas y caso de estudio; es el
       proyecto más cercano al perfil .NET que se busca.
+- [ ] **Orquestador de IA en Rust:** aplazado, en desarrollo. Añadirlo cuando haya una
+      versión que mostrar y, entonces, incluir Rust en la presentación del inicio.
 - [ ] **Aviatur:** contar la experiencia como caso, con un resultado autorizado y sin
       información interna.
 - [ ] **Uso de IA:** explicar cómo se revisa y prueba el código hecho con asistentes.

@@ -217,6 +217,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   line-height: 1.2;
 }
 .role { margin-top: -1rem; color: var(--accent); }
+.pitch { max-width: 50ch; font-size: var(--text-lg); font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .prose { max-width: 62ch; text-wrap: pretty; }
 .prompt { color: var(--dim); }
 
@@ -248,7 +249,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .actions { display: flex; flex-wrap: wrap; gap: var(--gap); }
 
 /* Ventana sin fondo: deja ver el shader bajo los datos. */
-@media (min-width: 60rem) { .is-screen { min-height: 20rem; } }
 /* Repite el primer proyecto: en una columna solo alejaría la lista. */
 @media (max-width: 59.99rem) { .is-featured { display: none; } }
 .dim { color: var(--dim); }
@@ -291,6 +291,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .swatch { display: flex; border: 2px solid var(--bg); }
 .swatch i { width: 0.9rem; height: 0.9rem; }
 
+/* En escritorio el inicio cabe entero en la ventana: el texto aprovecha el ancho
+   y el wordmark y los espacios ceden cuando falta altura. */
+@media (min-width: 60rem) {
+  .is-master .win-body { gap: clamp(0.75rem, 2.6svh, 1.5rem); }
+  .is-master .wordmark { max-width: min(52rem, 84svh); }
+  .is-master .full-name { margin-top: clamp(0.75rem, 2.6svh, 1.5rem); }
+  .is-master .role { margin-top: calc(clamp(0.75rem, 2.6svh, 1.5rem) * -0.66); }
+  .is-master .pitch { max-width: 60ch; }
+  .is-master .prose { max-width: 76ch; }
+}
+@media (min-width: 60rem) and (max-height: 40rem) { .is-master .prompt { display: none; } }
+
 /* ---------- proyectos, stack, contacto ---------- */
 .tech { display: flex; flex-wrap: wrap; gap: 0 2ch; color: var(--dim); }
 
@@ -323,6 +335,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .points { display: grid; gap: 0.5rem; margin-top: 0.75rem; max-width: 70ch; }
 .points li { display: grid; grid-template-columns: 2ch 1fr; }
 .points li::before { content: '-'; color: var(--accent); }
+.actions .pending { align-self: center; }
 .actions:empty { display: none; }
 
 .stack-row {

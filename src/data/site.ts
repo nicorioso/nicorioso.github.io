@@ -45,12 +45,18 @@ export const site = {
     es: 'Desarrollador full stack junior',
   } satisfies Text,
   description: {
-    en: 'Portfolio of Nicolas Rios Osorio, a junior full stack developer in Medellín, Colombia, working with .NET, SQL Server, Spring Boot and React.',
-    es: 'Portafolio de Nicolas Rios Osorio, desarrollador full stack junior en Medellín, Colombia. Trabaja con .NET, SQL Server, Spring Boot y React.',
+    en: 'Portfolio of Nicolas Rios Osorio, a junior full stack developer in Medellín, Colombia. Web applications, internal systems and mobile apps.',
+    es: 'Portafolio de Nicolas Rios Osorio, desarrollador full stack junior en Medellín, Colombia. Aplicaciones web, sistemas internos y apps móviles.',
   } satisfies Text,
+  /** A quién ayuda y con qué: se lee antes que la experiencia. */
+  pitch: {
+    en: 'I help companies turn their processes into web applications, internal systems and mobile apps.',
+    es: 'Ayudo a empresas a convertir sus procesos en aplicaciones web, sistemas internos y apps móviles.',
+  } satisfies Text,
+  /** La prueba: cada tecnología, junto a lo que se hizo con ella. */
   bio: {
-    en: 'I build web applications with .NET, SQL Server, Spring Boot and React. During my internship at Aviatur I developed a travel booking module as part of a sales system migration from PHP to .NET.',
-    es: 'Desarrollo aplicaciones web con .NET, SQL Server, Spring Boot y React. En mis prácticas en Aviatur desarrollé un módulo de reservas de viajes, dentro de la migración de un sistema de ventas de PHP a .NET.',
+    en: 'I have worked with .NET and SQL Server on a sales system migration at Aviatur, with React and Spring Boot on an online store for a local business, and with Flutter on AstraMusic, my own music player. If you need a junior developer who adapts to the stack and learns from code reviews, let’s talk.',
+    es: 'He trabajado con .NET y SQL Server en la migración de un sistema de ventas en Aviatur, con React y Spring Boot en una tienda en línea para una empresa local, y con Flutter en AstraMusic, mi reproductor de música. Si buscas un desarrollador junior que se adapte al stack y aprenda de las revisiones de código, hablemos.',
   } satisfies Text,
   about: {
     en: 'A static site inspired by the Omarchy desktop: tiled windows, square corners and a CRT background written in GLSL that changes tone with each section. The animation stops when the tab is hidden, when paused, or when your system asks for reduced motion.',
