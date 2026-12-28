@@ -1,33 +1,42 @@
 # Pendientes
 
-Tareas aplazadas, por prioridad. Las reglas del proyecto están en [AGENTS.md](AGENTS.md).
+Las reglas están en [AGENTS.md](AGENTS.md). Este archivo registra el estado de las
+tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y el
+[diagnóstico](docs/evaluacion.md) recoge la evidencia de partida.
 
-## Necesita al propietario
+## P0 · Presentación y evidencia para backend y .NET
 
-- [ ] **CV:** crear un PDF público sin datos de terceros (la referencia laboral
-      incluye teléfono y correo), con la dirección nueva y con TechCol como proyecto en
-      equipo, 2025-2026, sin mencionar una empresa local. Se guarda en `public/` y
-      se declara en `site.cv`.
-- [ ] **GitHub:** corregir la biografía, cambiar el enlace del perfil al sitio nuevo
-      y añadir descripción y temas a los repositorios fijados.
-- [ ] **Portafolio antiguo:** retirarlo o dejar en él un enlace al nuevo.
-- [ ] **Recomendación:** pedir una cita breve, con permiso para publicarla.
+- [ ] **01** Preparar el CV público en español e inglés con el propietario.
+- [ ] **02** Enfocar la portada y destacar la práctica en Aviatur.
+- [ ] **03** Corregir moneda, importes, existencias y generación de códigos en el
+      backend de TechCol. Verificar las correcciones antes de actualizar el caso.
+- [ ] **04** Incorporar MDA_project con capturas y caso de estudio cuando esté listo.
 
-## Contenido
+## P1 · Facilitar la evaluación técnica
 
-- [ ] **MDA_project:** aplazado. Añadirlo con capturas y caso de estudio; es el
-      proyecto más cercano al perfil .NET que se busca.
+- [ ] **05** Contar Aviatur como caso con un resultado autorizado.
+- [ ] **06** Asociar las tecnologías a experiencia y proyectos.
+- [ ] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
+- [ ] **08** Mostrar la contribución al backend de TechCol.
+- [ ] **09** Mejorar el acceso al código y las capturas en móvil.
+- [ ] **10** Alinear GitHub, LinkedIn y el portafolio anterior con el propietario.
+
+## P2 · Verificación y documentación
+
+- [ ] **11** Añadir una captura de AstraMusic en Android.
+- [ ] **12** Medir el sitio, incluido WebGL en un teléfono real, y AstraMusic.
+- [ ] **13** Revisar accesibilidad, lector de pantalla, temas y navegación móvil.
+- [ ] **14** Completar el README para quienes evalúan el proyecto.
+- [ ] **15** Validar cambios antes de publicar.
+- [ ] **16** Explicar cómo se revisa y prueba el código hecho con asistentes.
+
+## P3 · Evidencia complementaria
+
+- [ ] **17** Mostrar Carbon y documentar las aportaciones propias.
+- [ ] **18** Pedir una recomendación breve con permiso para publicarla.
+
+## Otros pendientes del proyecto
+
 - [ ] **Orquestador de IA en Rust:** aplazado, en desarrollo. Añadirlo cuando haya una
       versión que mostrar y, entonces, incluir Rust en la presentación del inicio.
-- [ ] **TechCol:** corregir en su backend la moneda del pago, las existencias y la
-      generación de códigos. Después, actualizar los límites del caso.
-- [ ] **Aviatur:** contar la experiencia como caso, con un resultado autorizado y sin
-      información interna.
-- [ ] **Uso de IA:** explicar cómo se revisa y prueba el código hecho con asistentes.
-- [ ] **AstraMusic:** añadir una captura de la versión de Android.
-
-## Técnico
-
-- [ ] Medir el fondo WebGL en un teléfono real.
-- [ ] Revisar el sitio con un lector de pantalla.
 - [ ] Registrar el sitio en Google Search Console y enviar `sitemap.xml`.

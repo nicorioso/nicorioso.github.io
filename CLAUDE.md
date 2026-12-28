@@ -17,6 +17,8 @@ propone una alternativa compatible antes de escribir código.
 
 ## Forma de trabajar
 
+- Para mejoras de la revisión de reclutamiento, consulta [el plan](docs/README.md)
+  y el estado de cada tarea en [ROADMAP.md](ROADMAP.md).
 - Responde en español, de forma directa y sin adornos.
 - Confirma que la rama activa es `dev` antes de editar.
 - Lee el componente y sus estilos antes de modificarlos.

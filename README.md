@@ -11,7 +11,8 @@ npm run preview
 ```
 
 Antes de cambiar algo, lee [AGENTS.md](AGENTS.md). Las tareas aplazadas están en
-[ROADMAP.md](ROADMAP.md).
+[ROADMAP.md](ROADMAP.md). La [guía de mejoras](docs/README.md) reúne la evaluación
+del portafolio y los criterios para completar cada tarea.
 
 ## Contenido
 
