@@ -8,7 +8,7 @@ MDA_project cuenta una historia de ficción ambientada en octubre de 2007 como s
 
 ## Mi rol
 
-Soy la única persona con commits en el repositorio: modelo de datos, panel editorial, API y sitio público.
+Soy la única persona con commits en el repositorio: modelo de datos, panel editorial, API y sitio público. Lo desarrollo con ayuda de Codex.
 
 ## Decisiones y costos
 

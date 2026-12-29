@@ -197,6 +197,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .tiles-home > .is-master { grid-row: 1 / -1; }
 
   .tiles-cv { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+  .tiles-case > .is-aside { grid-area: 1 / 2; }
 }
 
 /* ---------- inicio ---------- */
@@ -310,19 +311,27 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .shots { display: grid; gap: var(--gap); }
 .shots-tall { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: var(--gap); }
-.shots img,
-.shots-tall img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: var(--border) solid var(--line);
+.shot { position: relative; display: block; border: var(--border) solid var(--line); }
+.shot:hover { border-color: var(--accent); }
+.shot img { display: block; width: 100%; height: auto; }
+/* Avisa de que la captura se abre completa: en móvil se ve recortada. */
+.shot-tag {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--panel);
+  color: var(--accent);
 }
 @media (min-width: 40rem) { .shots { grid-template-columns: var(--cols); } }
 /* En una columna la captura completa sería ilegible: se muestra un recorte mayor. */
 @media (max-width: 39.99rem) {
   .is-master .win-body { gap: 1rem; }
-  .shots img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left; }
-  .shots .is-tall { width: 60%; aspect-ratio: 10 / 21; }
+  .shots .shot:not(.is-tall) img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left; }
+  .shots .is-tall { width: 60%; }
   .is-master .prompt { display: none; }
 }
 

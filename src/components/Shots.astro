@@ -1,7 +1,8 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
+import Icon from './Icon';
 import type { Project } from '../data/site';
-import type { Lang } from '../i18n';
+import { ui, type Lang } from '../i18n';
 
 interface Props {
   shots: NonNullable<Project['shots']>;
@@ -10,21 +11,37 @@ interface Props {
   compact?: boolean;
 }
 const { shots, lang, compact } = Astro.props;
-const isTall = (s: (typeof shots)[number]) => s.src.height > s.src.width;
-const wide = shots.filter((s) => !isTall(s));
-const tall = shots.filter(isTall);
+const t = ui[lang];
+// La imagen completa solo se descarga al abrirla: no cuenta en la primera carga.
+const items = await Promise.all(shots.map(async (s) => ({
+  ...s,
+  isTall: s.src.height > s.src.width,
+  full: (await getImage({ src: s.src, format: 'webp', quality: 85 })).src,
+})));
+const wide = items.filter((s) => !s.isTall);
+const tall = items.filter((s) => s.isTall);
 const row = compact ? [...wide, ...tall.slice(0, 1)] : wide;
 // Cada columna mide según la proporción de su imagen: así todas quedan igual de altas.
 const cols = row.map((s) => `${(s.src.width / s.src.height).toFixed(3)}fr`).join(' ');
 ---
 {/* En móvil las horizontales se recortan a 4:3, así que se dibujan más anchas que su caja. */}
 <div class="shots" style={`--cols: ${cols}`}>
-  {row.map((s) => isTall(s)
-    ? <Image class="is-tall" src={s.src} alt={s.alt[lang]} widths={[240, 480]} sizes="(min-width: 40rem) 10rem, 60vw" quality={80} />
-    : <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 42rem, (min-width: 40rem) 46vw, 130vw" quality={80} />)}
+  {row.map((s) => (
+    <a class:list={['shot', s.isTall && 'is-tall']} href={s.full}>
+      {s.isTall
+        ? <Image src={s.src} alt={s.alt[lang]} widths={[240, 480]} sizes="(min-width: 40rem) 10rem, 60vw" quality={80} />
+        : <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 42rem, (min-width: 40rem) 46vw, 130vw" quality={80} />}
+      <span class="sr-only">{t.fullImage}</span><i class="shot-tag"><Icon name="link" /></i>
+    </a>
+  ))}
 </div>
 {!compact && tall.length > 0 && (
   <div class="shots-tall">
-    {tall.map((s) => <Image src={s.src} alt={s.alt[lang]} widths={[240, 480]} sizes="(min-width: 40rem) 15rem, 30vw" quality={80} />)}
+    {tall.map((s) => (
+      <a class="shot" href={s.full}>
+        <Image src={s.src} alt={s.alt[lang]} widths={[240, 480]} sizes="(min-width: 40rem) 15rem, 30vw" quality={80} />
+        <span class="sr-only">{t.fullImage}</span><i class="shot-tag"><Icon name="link" /></i>
+      </a>
+    ))}
   </div>
 )}

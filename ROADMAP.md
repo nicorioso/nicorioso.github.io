@@ -19,16 +19,22 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 
 ## P1 · Facilitar la evaluación técnica
 
-- [ ] **05** Contar Aviatur como caso con un resultado autorizado.
-      El bloque de experiencia ya explica el flujo de reservas y la parte propia. Falta
-      un resultado que se pueda divulgar.
+- [x] **05** Contar Aviatur como caso con un resultado autorizado.
+      En el bloque de experiencia: flujo de reservas, parte propia, quién hacía las
+      pruebas y que el módulo se llegó a usar.
 - [ ] **06** Asociar las tecnologías a experiencia y proyectos.
       Python se demuestra con DescargadorVideos, y C#, con MDA_project. Rust se retiró del
       stack hasta tener acceso a su repositorio, y Blazor, por falta de un ejemplo.
 - [ ] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
+      MDA_project ya enlaza dos clases. Faltan AstraMusic y TechCol.
 - [ ] **08** Mostrar la contribución al backend de TechCol.
-- [ ] **09** Mejorar el acceso al código y las capturas en móvil.
+- [x] **09** Mejorar el acceso al código y las capturas en móvil.
+      Los detalles y los enlaces van antes del artículo y cada captura abre la imagen
+      completa, también sin JavaScript. No se añadió otro acceso al destacado en la
+      portada móvil: «Ver proyectos» ya lleva a él y el cuadro ocupa toda la pantalla.
 - [ ] **10** Alinear GitHub, LinkedIn y el portafolio anterior con el propietario.
+      README del perfil de GitHub actualizado el 29 de diciembre de 2026. Faltan la
+      biografía y las descripciones de los repositorios. LinkedIn lo lleva el propietario.
 
 ## P2 · Verificación y documentación
 
@@ -38,14 +44,19 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [ ] **14** Completar el README para quienes evalúan el proyecto.
 - [ ] **15** Validar cambios antes de publicar.
 - [ ] **16** Explicar cómo se revisa y prueba el código hecho con asistentes.
+      Los casos ya dicen dónde se usó: Codex en AstraMusic y MDA_project, Claude Code en
+      este sitio. Falta un ejemplo real de una sugerencia corregida, con capturas.
 
 ## P3 · Evidencia complementaria
 
 - [ ] **17** Mostrar Carbon y documentar las aportaciones propias.
-- [ ] **18** Pedir una recomendación breve con permiso para publicarla.
+
+La tarea **18**, una recomendación profesional, queda descartada por decisión del
+propietario.
 
 ## Otros pendientes del proyecto
 
 - [ ] **Orquestador de IA en Rust:** aplazado, en desarrollo. Añadirlo cuando haya una
       versión que mostrar y, entonces, incluir Rust en la presentación del inicio.
 - [ ] Registrar el sitio en Google Search Console y enviar `sitemap.xml`.
+- [ ] Reemplazar el CV antiguo donde se haya subido: incluye datos de la referencia laboral.

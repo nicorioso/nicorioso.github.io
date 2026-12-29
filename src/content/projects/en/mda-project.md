@@ -8,7 +8,7 @@ MDA_project tells a fictional story set in October 2007 as if it were happening 
 
 ## My role
 
-I am the only person with commits in the repository: data model, editorial panel, API and public site.
+I am the only person with commits in the repository: data model, editorial panel, API and public site. I develop it with help from Codex.
 
 ## Decisions and costs
 

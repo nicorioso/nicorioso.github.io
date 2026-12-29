@@ -10,7 +10,9 @@ People who keep their own audio files need a player that works without an accoun
 
 I am the only contributor to the repository. I designed the interface, the data model and the playback layer, and I published the Android and Linux builds.
 
-## Decisions and trade-offs
+I developed it with help from Codex. The [working rules](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/AGENTS.md) are in the repository: they require analysis and tests to pass on every task, a test with every fixed bug, and respect for the limits of the architecture.
+
+## Decisions and costs
 
 ### Keep the database away from the interface
 
@@ -36,8 +38,8 @@ The main list observes 100 songs at a time and asks for more near the end, so op
 
 ## Known limits
 
-- Syncing still loads the full catalog in memory, so memory use grows with the library. Fixing it means redesigning the repository contract to work in pages.
-- Playback history has no retention policy and grows with every song started.
+- Synchronization processes songs in batches, but keeps the scanned paths in memory until it finishes, and that list grows with the library.
+- The playback history keeps the last 10,000 starts and discards older ones.
 - The play counter records starts, not minutes listened.
 
 ## Result

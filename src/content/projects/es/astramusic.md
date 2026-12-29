@@ -10,6 +10,8 @@ Quien conserva sus propios archivos de audio necesita un reproductor que funcion
 
 Soy la única persona que ha contribuido al repositorio. Diseñé la interfaz, el modelo de datos y la capa de reproducción, y publiqué las versiones de Android y Linux.
 
+Lo desarrollé con ayuda de Codex. Las [reglas de trabajo](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/AGENTS.md) están en el repositorio: piden pasar el análisis y las pruebas en cada tarea, acompañar cada error corregido con una prueba y respetar los límites de la arquitectura.
+
 ## Decisiones y costos
 
 ### Separar la base de datos de la interfaz
@@ -36,8 +38,8 @@ La lista principal observa 100 canciones y pide más al acercarse al final, así
 
 ## Límites conocidos
 
-- La sincronización todavía carga el catálogo completo en memoria, y su consumo crece con la biblioteca. Corregirlo exige rediseñar el contrato del repositorio para trabajar por páginas.
-- El historial de reproducción no tiene política de retención y crece con cada canción iniciada.
+- La sincronización procesa las canciones por lotes, pero guarda en memoria las rutas escaneadas hasta terminar, y esa lista crece con la biblioteca.
+- El historial de reproducción conserva los últimos 10.000 inicios y descarta los anteriores.
 - El contador registra inicios, no minutos escuchados.
 
 ## Resultado

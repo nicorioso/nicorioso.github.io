@@ -27,13 +27,8 @@ const { Content } = await render(entry);
   {/* Mismo id que en el inicio: la barra marca "proyectos" y el fondo usa su tono. */}
   <section id="projects" class="space" data-tone="deep" data-intensity="0.7" aria-labelledby="t-case">
     <h1 id="t-case" class="space-title">{p.name}</h1>
-    <div class="tiles tiles-cv">
-      <WindowCard title={t.caseStudy.toLowerCase()}>
-        {p.description && <p class="prose">{p.description[lang]}</p>}
-        {p.shots && <Shots shots={p.shots} lang={lang} />}
-        <div class="case"><Content /></div>
-        <div class="actions"><a class="action" href={`${path(lang)}#projects`}>{t.allProjects}</a></div>
-      </WindowCard>
+    <div class="tiles tiles-cv tiles-case">
+      {/* Va primero para que en una columna el código no quede tras todo el artículo. */}
       <WindowCard title={t.details} class="is-aside">
         <dl class="readout">
           <div><dt>{t.role}</dt><dd>{p.role[lang]}</dd></div>
@@ -41,6 +36,12 @@ const { Content } = await render(entry);
           <div><dt>{t.stack}</dt><dd>{p.tech.join(', ')}</dd></div>
         </dl>
         <ProjectActions project={p} lang={lang} />
+      </WindowCard>
+      <WindowCard title={t.caseStudy.toLowerCase()}>
+        {p.description && <p class="prose">{p.description[lang]}</p>}
+        {p.shots && <Shots shots={p.shots} lang={lang} />}
+        <div class="case"><Content /></div>
+        <div class="actions"><a class="action" href={`${path(lang)}#projects`}>{t.allProjects}</a></div>
       </WindowCard>
     </div>
   </section>

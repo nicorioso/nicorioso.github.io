@@ -65,8 +65,8 @@ export const site = {
     es: 'Durante seis meses de práctica en Aviatur desarrollé sobre todo el frontend de un módulo de reservas con ASP.NET, dentro de la migración de su sistema de ventas. También trabajé en el backend de TechCol, una tienda hecha en equipo con Spring Boot y React, y publiqué AstraMusic, mi app en Flutter.',
   } satisfies Text,
   about: {
-    en: 'A static site inspired by the Omarchy desktop: tiled windows, square corners and a CRT background written in GLSL that changes tone with each section. The animation stops when the tab is hidden, when paused, or when your system asks for reduced motion.',
-    es: 'Un sitio estático inspirado en el escritorio Omarchy: ventanas en mosaico, esquinas rectas y un fondo CRT escrito en GLSL que cambia de tono con cada sección. La animación se detiene si la pestaña está oculta, si la pausas o si tu sistema pide menos movimiento.',
+    en: 'A static site inspired by the Omarchy desktop: tiled windows, square corners and a CRT background written in GLSL that changes tone with each section. The animation stops when the tab is hidden, when paused, or when your system asks for reduced motion. I develop it with Claude Code, under the rules in the repository’s AGENTS.md.',
+    es: 'Un sitio estático inspirado en el escritorio Omarchy: ventanas en mosaico, esquinas rectas y un fondo CRT escrito en GLSL que cambia de tono con cada sección. La animación se detiene si la pestaña está oculta, si la pausas o si tu sistema pide menos movimiento. Lo desarrollo con Claude Code, bajo las reglas del archivo AGENTS.md del repositorio.',
   } satisfies Text,
   aboutTech: ['Astro', 'Preact', 'TypeScript', 'GLSL'],
 };
@@ -226,8 +226,8 @@ export const experience: { title: Text; place: Text; date: Text; points: Text[] 
         es: 'Desarrollé sobre todo el frontend del módulo de reservas de viajes, con ASP.NET MVC (.NET Framework 4.8) y Razor, dentro de la migración del sistema de ventas de PHP a .NET.',
       },
       {
-        en: 'The module quotes the trip, creates the booking once the client agrees, hands it over to the payments area and completes it after payment.',
-        es: 'El módulo cotiza el viaje, crea la reserva cuando el cliente acepta, la pasa al área de pagos y la finaliza tras el pago.',
+        en: 'The module was put into use. It quotes the trip, creates the booking once the client agrees, hands it over to the payments area and completes it after payment.',
+        es: 'El módulo se llegó a usar. Cotiza el viaje, crea la reserva cuando el cliente acepta, la pasa al área de pagos y la finaliza tras el pago.',
       },
       {
         en: 'Implemented stored procedures for the module in SQL Server and, in the backend code, the check that the employee is registered and has permission.',
