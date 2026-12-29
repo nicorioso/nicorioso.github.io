@@ -38,6 +38,8 @@ const fontFace = `@font-face{font-family:'JetBrains Mono Variable';font-weight:1
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {/* Demuestra a Google Search Console de quién es el sitio. Si se quita, se pierde el acceso. */}
+    {!route && <meta name="google-site-verification" content="6tOLSaQdEwZBaFbWJNGByevol-6KJSAc5o-1ZBb0g1U" />}
     <link rel="canonical" href={canonical} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={absolute(path(l, route))} />)}
     <link rel="alternate" hreflang="x-default" href={absolute(path(DEFAULT_LANG, route))} />
