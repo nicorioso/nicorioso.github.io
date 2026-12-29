@@ -39,6 +39,13 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [x] **11** Añadir una captura de AstraMusic en Android.
 - [ ] **12** Medir el sitio, incluido WebGL en un teléfono real, y AstraMusic.
 - [ ] **13** Revisar accesibilidad, lector de pantalla, temas y navegación móvil.
+      Revisado el 29 de diciembre de 2026 en Chromium, a 320, 375 y 1440 px, en los tres
+      temas: teclado, foco, contraste, tamaños, espaciado de texto, movimiento reducido, sin
+      JavaScript y con módulos que no cargan. Corregidos: las ventanas quedaban ocultas si
+      fallaba un módulo, el foco no se veía en la sección activa, el cursor parpadeaba sin
+      pausa posible, el nombre del botón de tema y los botones móviles de 36 px. Las capturas
+      se amplían en una ventana que se cierra con el botón, Esc o tocando fuera.
+      Falta probar con un lector de pantalla y en un teléfono real.
 - [x] **14** Completar el README para quienes evalúan el proyecto.
       En inglés, con versión en español: enlace, captura, decisiones con su costo y límites
       medidos. Añadir el LCP y el resto de resultados cuando se cierre la 12.

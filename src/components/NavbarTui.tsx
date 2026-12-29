@@ -48,6 +48,7 @@ export default function NavbarTui({ sections, current, alt, labels }: Props) {
     const onKey = (e: KeyboardEvent) => {
       if (!areKeysOn() || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
       if ((e.target as HTMLElement).closest?.('input, textarea, select, [contenteditable]')) return;
+      if (document.querySelector('dialog[open]')) return;
       const target = sections[Number(e.key) - 1];
       if (target) location.href = target.href;
     };
@@ -85,7 +86,7 @@ export default function NavbarTui({ sections, current, alt, labels }: Props) {
         >
           {alt.lang.toUpperCase()}
         </a>
-        <button type="button" onClick={() => setTheme(nextTheme)} aria-label={`${labels.switchTheme} ${nextTheme}`}>
+        <button type="button" onClick={() => setTheme(nextTheme)} aria-label={`${state.theme}. ${labels.switchTheme} ${nextTheme}`}>
           <Icon name="palette" />
           <span class="bar-theme">{state.theme}</span>
         </button>

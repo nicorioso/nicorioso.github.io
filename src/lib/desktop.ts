@@ -72,6 +72,7 @@ export function watchSections() {
     },
     { rootMargin: '0px 0px -8% 0px' },
   );
+  root().dataset.ready = '';
   document.querySelectorAll('section[data-tone]').forEach((s) => active.observe(s));
   document.querySelectorAll('[data-reveal]').forEach((s) => reveal.observe(s));
 }

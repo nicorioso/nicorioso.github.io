@@ -1,0 +1,44 @@
+---
+/** Ventana única para ampliar capturas. Sin JavaScript, cada enlace abre la imagen. */
+import Icon from './Icon';
+import { ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const t = ui[Astro.props.lang];
+---
+<dialog class="viewer" aria-label={t.screenshot}>
+  <div class="viewer-bar">
+    <span aria-hidden="true">{t.screenshot}</span>
+    <button type="button" class="action">{t.close}<Icon name="close" /></button>
+  </div>
+  <img alt="" />
+</dialog>
+
+<script>
+  const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
+  const image = viewer.querySelector('img')!;
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.shot')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (e) => {
+      // Ctrl, Mayús o Cmd conservan el gesto de abrir en otra pestaña.
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      image.width = Number(link.dataset.width);
+      image.height = Number(link.dataset.height);
+      image.alt = link.querySelector('img')!.alt;
+      image.src = link.href;
+      viewer.showModal();
+    });
+  }
+
+  viewer.querySelector('button')!.addEventListener('click', () => viewer.close());
+  // El contenido cubre todo el cuadro: un clic en el propio <dialog> cae fuera de él.
+  viewer.addEventListener('click', (e) => {
+    if (e.target === viewer) viewer.close();
+  });
+  // Evita ver la captura anterior mientras carga la siguiente.
+  viewer.addEventListener('close', () => image.removeAttribute('src'));
+</script>

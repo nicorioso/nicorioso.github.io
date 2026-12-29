@@ -5,6 +5,7 @@ import Wordmark from '../components/Wordmark.astro';
 import Pending from '../components/Pending.astro';
 import ProjectActions from '../components/ProjectActions.astro';
 import Shots from '../components/Shots.astro';
+import ShotViewer from '../components/ShotViewer.astro';
 import SystemPanel from '../components/SystemPanel.astro';
 import Icon from '../components/Icon';
 import { site, status, projects, experience, education, stack, links, profiles } from '../data/site';
@@ -145,4 +146,5 @@ const jsonLd = {
     <h2 id="t-system" class="space-title">{t.system}</h2>
     <SystemPanel lang={lang} />
   </section>
+  <ShotViewer lang={lang} />
 </BaseLayout>
