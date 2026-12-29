@@ -1,51 +1,96 @@
 # nicorioso.github.io
 
-Portafolio de Nicolas Rios Osorio. Sitio estático y bilingüe hecho con Astro, con
-estética de escritorio Omarchy y fondo CRT en WebGL.
+**English** · [Español](README.es.md)
+
+Portfolio of Nicolas Rios Osorio, a junior full stack developer in Medellín, Colombia.
+
+**Live site: [nicorioso.github.io](https://nicorioso.github.io/)**
+
+[![Portfolio home page: tiled windows with square corners over an orange CRT background](docs/img/inicio-en.webp)](https://nicorioso.github.io/)
+
+## What it is
+
+A static, bilingual site that shows who I am, what I have built and how to contact me. Its design is inspired by the [Omarchy](https://omarchy.org) desktop: tiled windows, square corners, a monospaced font and a CRT background.
+
+I develop it with Claude Code, under the rules in [AGENTS.md](AGENTS.md).
+
+## Where to look
+
+| To see | Open |
+|---|---|
+| The CRT background, in WebGL and GLSL | [`crt.ts`](src/background/crt.ts) and [`crt-shader.frag`](src/background/crt-shader.frag) |
+| State shared by the interface, CSS and shader | [`desktop.ts`](src/lib/desktop.ts) |
+| Typed content in two languages | [`site.ts`](src/data/site.ts) and [`i18n/index.ts`](src/i18n/index.ts) |
+| Themes and styles, without a CSS framework | [`tokens.css`](src/styles/tokens.css) and [`retro-dom.css`](src/styles/retro-dom.css) |
+| Build and deployment | [`deploy.yml`](.github/workflows/deploy.yml) |
+
+## Decisions and trade-offs
+
+### HTML first
+
+Astro generates all the pages at build time. Only the navigation bar is hydrated, with Preact. The content and the links work without JavaScript.
+
+**Cost:** any content change needs a new build. **Benefit:** the page can be read before any script loads.
+
+### A background that stays out of the way
+
+A single WebGL context draws the whole background at 24 frames per second, and at half resolution on high-density screens. It stops when the tab is hidden, when the visitor pauses it or when the system asks for reduced motion. Without hardware WebGL, a static version is drawn with Canvas 2D.
+
+**Cost:** two renderers to maintain. **Benefit:** the effect does not depend on a graphics library or on the visitor having a GPU.
+
+### Two languages checked by the compiler
+
+Interface texts and profile data require English and Spanish. If a translation is missing, the build fails.
+
+**Cost:** every text is written twice, in the same change. **Benefit:** neither version falls behind unnoticed.
+
+### No external services
+
+There are no analytics, CDN, remote fonts or third-party APIs. GitHub Pages only serves files.
+
+**Cost:** no contact form and no visit data. **Benefit:** fewer things can fail, and the site does not track its visitors.
+
+## Limits per page
+
+| Measure | Limit | Measured |
+|---|---:|---:|
+| First load | 200 KB | about 170 KB on the home page, the heaviest one |
+| Compressed JavaScript | 25 KB | about 13 KB |
+| Layout shift (CLS) | 0.1 | 0 |
+| LCP on a simulated mobile device | 2.5 s | not measured yet |
+
+Measured on December 29, 2026 in Chromium, at 1440 px wide and without cache.
+
+**Still to do:** the site has no automated interface tests, and it has not been tested on a real phone or with a screen reader. The pending work is in [ROADMAP.md](ROADMAP.md) (in Spanish).
+
+## Run it
+
+It needs Node.js 22.23.4 or later. The deployment uses Node.js 24.
 
 ```sh
+git clone https://github.com/nicorioso/nicorioso.github.io.git
+cd nicorioso.github.io
 npm ci
-npm run dev      # muestra también los datos pendientes
-npm run build    # comprueba tipos y genera dist/
-npm run preview
+npm run dev      # development; also shows missing data
+npm run build    # checks types and generates dist/
+npm run preview  # serves dist/ as in production
 ```
 
-Antes de cambiar algo, lee [AGENTS.md](AGENTS.md). Las tareas aplazadas están en
-[ROADMAP.md](ROADMAP.md). La [guía de mejoras](docs/README.md) reúne la evaluación
-del portafolio y los criterios para completar cada tarea.
+## Change the content
 
-## Contenido
-
-| Qué | Dónde |
+| What | Where |
 |---|---|
-| Perfil, proyectos, experiencia, stack y enlaces | `src/data/site.ts` |
-| Casos de estudio | `src/content/projects/{en,es}/<slug>.md` |
-| Textos de la interfaz | `src/i18n/index.ts` |
+| Profile, projects, experience, stack and links | `src/data/site.ts` |
+| Case studies | `src/content/projects/{en,es}/<slug>.md` |
+| Interface texts | `src/i18n/index.ts` |
 
-El inglés se publica en `/` y el español en `/es/`. Un texto sin traducir no compila,
-y un proyecto con `slug` necesita su caso en ambos idiomas.
+- English is published at `/` and Spanish at `/es/`. A project with a `slug` needs its case study in both languages.
+- A `null` value or a project with `draft: true` is shown in development and left out in production.
+- Each `<section>` sets its background with `data-tone` (`accent`, `cool`, `deep` or `hot`) and `data-intensity` (0 to 1).
+- `public/og.png` (1200 × 630) is the image shown when the site is shared. It is a fixed file: redo it if the name or the role changes.
 
-Un valor `null` o un proyecto con `draft: true` se ve en desarrollo y se omite en
-producción.
+## Publish
 
-`public/og.png` (1200 x 630) es la imagen que aparece al compartir el sitio. Es un
-archivo fijo: hay que rehacerlo si cambian el nombre o el rol.
+Work happens on `dev`. Each push to `main` builds and publishes the site with GitHub Actions. In **Settings > Pages > Source**, choose **GitHub Actions**.
 
-## Publicar en GitHub Pages
-
-1. El repositorio debe llamarse `nicorioso.github.io` para publicarse en la raíz.
-2. En **Settings > Pages > Source**, elige **GitHub Actions**.
-3. Cada push a `main` compila y publica.
-
-`deploy.yml` obtiene de GitHub el origen y la ruta base, así que el sitio funciona
-también bajo una subruta o con un dominio propio.
-
-## Fondo
-
-`src/background/crt.ts` mantiene un único contexto WebGL y lee de cada `<section>`:
-
-- `data-tone`: variable de color de `tokens.css` (`accent`, `cool`, `deep`, `hot`)
-- `data-intensity`: de 0 a 1
-
-Sin WebGL por hardware usa Canvas 2D estático. Se detiene con la pestaña oculta,
-con `prefers-reduced-motion` o con el botón de pausa.
+The workflow gets the origin and the base path from GitHub, so the site also works under a subpath or with a custom domain.

@@ -20,9 +20,6 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [x] **05** Contar Aviatur como caso con un resultado autorizado.
       En el bloque de experiencia: flujo de reservas, parte propia, quién hacía las
       pruebas y que el módulo se llegó a usar.
-- [ ] **06** Asociar las tecnologías a experiencia y proyectos.
-      Python se demuestra con DescargadorVideos, y C#, con MDA_project. Rust se retiró del
-      stack hasta tener acceso a su repositorio, y Blazor, por falta de un ejemplo.
 - [x] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
       Enlaces permanentes en los tres casos. TechCol distingue el código propio de las
       pruebas de sus compañeros.
@@ -42,7 +39,9 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [x] **11** Añadir una captura de AstraMusic en Android.
 - [ ] **12** Medir el sitio, incluido WebGL en un teléfono real, y AstraMusic.
 - [ ] **13** Revisar accesibilidad, lector de pantalla, temas y navegación móvil.
-- [ ] **14** Completar el README para quienes evalúan el proyecto.
+- [x] **14** Completar el README para quienes evalúan el proyecto.
+      En inglés, con versión en español: enlace, captura, decisiones con su costo y límites
+      medidos. Añadir el LCP y el resto de resultados cuando se cierre la 12.
 - [ ] **15** Validar cambios antes de publicar.
 - [ ] **16** Explicar cómo se revisa y prueba el código hecho con asistentes.
       Los casos ya dicen dónde se usó: Codex en AstraMusic y MDA_project, Claude Code en
@@ -56,6 +55,8 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 
 - **03** Corregir el backend de TechCol: fue su proyecto de grado en el SENA, ya entregado.
   El caso conserva los límites conocidos.
+- **06** Indicar en el stack dónde se usó cada tecnología: se probó el 29 de diciembre de
+  2026 y no convenció. La sección se queda como estaba.
 - **18** Pedir una recomendación profesional.
 
 ## Otros pendientes del proyecto
