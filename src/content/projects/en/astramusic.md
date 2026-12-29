@@ -16,25 +16,25 @@ I developed it with help from Codex. The [working rules](https://github.com/nico
 
 ### Keep the database away from the interface
 
-Data is stored in SQLite through Drift. Screens never receive database rows: repositories translate them into domain models such as `Track` and `Playlist`.
+Data is stored in SQLite through Drift. Screens never receive database rows: repositories translate them into domain models such as `Track` and `Playlist`. You can see it in [the mapping of a song](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/lib/features/library/data/track_mapper.dart#L6-L25).
 
 **Cost:** an extra mapping layer to maintain. **Benefit:** storage and interface can be changed and tested separately.
 
 ### Shuffle the queue manually
 
-Shuffle is a permutation the app controls instead of the audio engine's own mode. It keeps the current song and position, and turning it off restores the original order.
+Shuffle is a permutation the app controls instead of the audio engine's own mode. It keeps the current song and position, and turning it off restores the original order. You can read [the algorithm](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/lib/features/player/domain/manual_queue_order.dart#L29-L57) and [the tests that check it](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/test/features/player/domain/manual_queue_order_test.dart#L7-L26).
 
 **Cost:** the original order has to be stored and kept in sync. **Benefit:** songs added by hand still play in the order they were added.
 
 ### Export playlists with their audio
 
-M3U files only store paths, so they break when files move. The `.amplaylist` format is a ZIP file with a manifest, the audio and optional covers. Imports are validated and rolled back if anything fails.
+M3U files only store paths, so they break when files move. The `.amplaylist` format is a ZIP file with a manifest, the audio and optional covers. [The import](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/lib/features/playlists/application/smart_package_service.dart#L110-L243) is validated and rolled back if anything fails; [a test](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/test/features/playlists/smart_package_service_test.dart#L172-L199) checks that an incomplete package does not create the playlist.
 
 **Cost:** much larger files. **Benefit:** the playlist works on another device without the original files.
 
 ### Load the library in windows
 
-The main list observes 100 songs at a time and asks for more near the end, so opening the library does not load the whole catalog.
+The main list observes 100 songs at a time and asks for more near the end, so opening the library does not load the whole catalog. [This provider](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/lib/features/library/presentation/library_providers.dart#L98-L126) controls it.
 
 ## Known limits
 
@@ -45,5 +45,5 @@ The main list observes 100 songs at a time and asks for more near the end, so op
 ## Result
 
 - Version 1.3.0 is published for Android and Linux x86-64. The Windows release is on hold.
-- The repository includes automated tests for database migrations, queue rules, library sync and interface flows.
+- The repository includes automated tests for [database migrations](https://github.com/nicorioso/AstraMusic/blob/c0c9bb08282b3c0a3777534a9fdd50bda33ece1a/test/core/db/app_database_migration_test.dart), queue rules, library sync and interface flows.
 - The code is open source under the MIT license, with its architecture documented.

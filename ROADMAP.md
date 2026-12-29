@@ -14,6 +14,8 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
       backend se demuestra en TechCol. Portada, metadatos, imagen y CV coinciden.
 - [ ] **03** Corregir moneda, importes, existencias y generación de códigos en el
       backend de TechCol. Verificar las correcciones antes de actualizar el caso.
+      Añadir dos hallazgos del 29 de diciembre de 2026: el token de acceso sirve para
+      renovar la sesión y el carrito puede cambiar entre la orden y el cobro.
 - [ ] **04** Incorporar MDA_project con capturas y caso de estudio cuando esté listo.
       El caso y los enlaces a código C# ya están en ambos idiomas. Faltan las capturas.
 
@@ -25,8 +27,9 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [ ] **06** Asociar las tecnologías a experiencia y proyectos.
       Python se demuestra con DescargadorVideos, y C#, con MDA_project. Rust se retiró del
       stack hasta tener acceso a su repositorio, y Blazor, por falta de un ejemplo.
-- [ ] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
-      MDA_project ya enlaza dos clases. Faltan AstraMusic y TechCol.
+- [x] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
+      Enlaces permanentes en los tres casos. TechCol distingue el código propio de las
+      pruebas de sus compañeros.
 - [ ] **08** Mostrar la contribución al backend de TechCol.
 - [x] **09** Mejorar el acceso al código y las capturas en móvil.
       Los detalles y los enlaces van antes del artículo y cada captura abre la imagen
