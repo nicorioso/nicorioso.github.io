@@ -70,9 +70,10 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
       del JavaScript, en la raíz y bajo una subruta. En local detectó diez fallos provocados.
       La primera ejecución en GitHub pasó el 29 de diciembre de 2026. No mide la carga
       total, el LCP ni el CLS: corresponden a la 12.
-- [ ] **16** Explicar cómo se revisa y prueba el código hecho con asistentes.
+- [x] **16** Explicar cómo se revisa y prueba el código hecho con asistentes.
       Los casos ya dicen dónde se usó: Codex en AstraMusic y MDA_project, Claude Code en
-      este sitio. Falta un ejemplo real de una sugerencia corregida, con capturas.
+      este sitio. El README cuenta una corrección real, el cierre de las capturas, con
+      commits e imágenes de antes y después. La sección «Este sitio» lo enlaza.
 
 ## P3 · Evidencia complementaria
 

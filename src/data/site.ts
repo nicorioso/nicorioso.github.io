@@ -44,6 +44,11 @@ export const site = {
   fullName: 'Nicolas Rios Osorio',
   repo: REPO,
   shader: `${REPO}/blob/main/src/background/crt-shader.frag`,
+  /** Ejemplo de una corrección a la IA, en el README de cada idioma. */
+  aiReview: {
+    en: `${REPO}/blob/main/README.md#working-with-ai`,
+    es: `${REPO}/blob/main/README.es.md#trabajo-con-ia`,
+  } satisfies Text,
   /** PDF dentro de `public/`, uno por idioma. Sin datos de terceros. */
   cv: { en: 'cv/Nicolas-Rios-Osorio-CV-en.pdf', es: 'cv/Nicolas-Rios-Osorio-CV-es.pdf' } as Text | null,
   role: {

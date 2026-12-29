@@ -50,6 +50,19 @@ There are no analytics, CDN, remote fonts or third-party APIs. GitHub Pages only
 
 **Cost:** no contact form and no visit data. **Benefit:** fewer things can fail, and the site does not track its visitors.
 
+## Working with AI
+
+Claude Code writes most of the code on this site. I decide what gets built, try the result and approve what is published. This is a real correction, from December 29, 2026.
+
+1. **What Claude Code did.** It made each screenshot open at full size, as a plain link to the image ([`36694e6`](https://github.com/nicorioso/nicorioso.github.io/commit/36694e6)). It worked without JavaScript, but it left the page.
+2. **What I found.** When I tried the published site, there was no easy way to close the image: I had to use the browser's back button. I asked for a fix.
+3. **What changed.** The screenshot now opens in a window on the same page. It closes with a button, with Esc or by clicking outside ([`b975caf`](https://github.com/nicorioso/nicorioso.github.io/commit/b975caf)). It uses the browser's own `<dialog>`, with no new libraries, and the plain link still works without JavaScript.
+4. **How it was checked.** Claude Code tested the three ways to close it in Chromium, on mobile and desktop sizes, and that the page stays where it was. I then tried it on my phone.
+
+| Before: only the image | After: a window with a close button |
+|---|---|
+| <img src="docs/img/captura-antes.webp" width="300" alt="Mobile screen showing only the AstraMusic screenshot on a black background, with no buttons"> | <img src="docs/img/captura-despues-en.webp" width="300" alt="The same screenshot in a window with an orange border and a Close button, over the case study page"> |
+
 ## Limits per page
 
 | Measure | Limit | Measured |

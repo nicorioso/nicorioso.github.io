@@ -50,6 +50,19 @@ No hay analítica, CDN, fuentes remotas ni API de terceros. GitHub Pages solo si
 
 **Costo:** no hay formulario de contacto ni datos de visitas. **Beneficio:** hay menos cosas que puedan fallar, y el sitio no rastrea a quien lo visita.
 
+## Trabajo con IA
+
+Claude Code escribe la mayor parte del código de este sitio. Yo decido qué se construye, pruebo el resultado y apruebo lo que se publica. Esta es una corrección real, del 29 de diciembre de 2026.
+
+1. **Qué hizo Claude Code.** Hizo que cada captura se abriera a tamaño completo, con un enlace directo a la imagen ([`36694e6`](https://github.com/nicorioso/nicorioso.github.io/commit/36694e6)). Funcionaba sin JavaScript, pero sacaba al visitante de la página.
+2. **Qué encontré.** Al probar el sitio publicado, no había una forma sencilla de cerrar la imagen: tocaba volver atrás desde el navegador. Pedí corregirlo.
+3. **Qué cambió.** La captura ahora se abre en una ventana dentro de la misma página. Se cierra con un botón, con Esc o tocando fuera ([`b975caf`](https://github.com/nicorioso/nicorioso.github.io/commit/b975caf)). Usa el `<dialog>` del propio navegador, sin bibliotecas nuevas, y el enlace directo sigue funcionando sin JavaScript.
+4. **Cómo se comprobó.** Claude Code probó las tres formas de cerrarla en Chromium, en tamaños de móvil y escritorio, y que la página sigue donde estaba. Después lo probé en mi teléfono.
+
+| Antes: solo la imagen | Después: una ventana con botón de cerrar |
+|---|---|
+| <img src="docs/img/captura-antes.webp" width="300" alt="Pantalla de móvil que muestra solo la captura de AstraMusic sobre fondo negro, sin botones"> | <img src="docs/img/captura-despues-es.webp" width="300" alt="La misma captura en una ventana de borde naranja con un botón Cerrar, sobre la página del caso"> |
+
 ## Límites por página
 
 | Medida | Límite | Resultado |
