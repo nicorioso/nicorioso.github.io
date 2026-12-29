@@ -1,0 +1,34 @@
+name: Validate
+
+# Revisa el sitio antes de llegar a main. No publica: solo puede leer el repositorio.
+on:
+  push:
+    branches: [dev]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Tipos y compilación
+        run: npm run build
+      - name: Rutas, idiomas y peso
+        run: npm run verify
+      - name: Lo mismo bajo una subruta
+        run: npx astro build && npm run verify
+        env:
+          BASE_PATH: /sub

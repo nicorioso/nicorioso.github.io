@@ -99,6 +99,7 @@ El mínimo es WCAG 2.2 nivel AA:
 | `src/lib/desktop.ts` | Estado compartido: tema, movimiento, atajos y sección |
 | `src/background/` | Fondo CRT en WebGL, con alternativa en Canvas 2D |
 | `src/styles/` | Variables de diseño y estilos |
+| `scripts/verify.mjs` | Revisión del sitio compilado; la ejecuta GitHub en cada push a `dev` |
 
 ## Código
 
@@ -121,6 +122,7 @@ npm ci           # instala las versiones fijadas
 npm run dev      # desarrollo, con avisos de datos pendientes
 npm run build    # comprueba tipos y genera dist/
 npm run preview  # sirve dist/ como en producción
+npm run verify   # revisa enlaces, idiomas y peso del JavaScript en dist/
 ```
 
 ## Definición de terminado

@@ -55,11 +55,13 @@ There are no analytics, CDN, remote fonts or third-party APIs. GitHub Pages only
 | Measure | Limit | Measured |
 |---|---:|---:|
 | First load | 200 KB | about 170 KB on the home page, the heaviest one |
-| Compressed JavaScript | 25 KB | about 13 KB |
+| Compressed JavaScript | 25 KB | about 15 KB, including inline scripts |
 | Layout shift (CLS) | 0.1 | 0 |
 | LCP on a simulated mobile device | 2.5 s | not measured yet |
 
 Measured on December 29, 2026 in Chromium, at 1440 px wide and without cache.
+
+**Checked automatically:** each push to `dev` checks types, internal links, matching languages and the JavaScript limit, without publishing ([`validate.yml`](.github/workflows/validate.yml)).
 
 **Still to do:** the site has no automated interface tests, and it has not been tested on a real phone or with a screen reader. The pending work is in [ROADMAP.md](ROADMAP.md) (in Spanish).
 
@@ -74,6 +76,7 @@ npm ci
 npm run dev      # development; also shows missing data
 npm run build    # checks types and generates dist/
 npm run preview  # serves dist/ as in production
+npm run verify   # checks links, languages and JavaScript size in dist/
 ```
 
 ## Change the content

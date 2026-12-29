@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "check": "astro check",
     "build": "astro check && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.7",

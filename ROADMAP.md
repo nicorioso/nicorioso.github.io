@@ -50,6 +50,10 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
       En inglés, con versión en español: enlace, captura, decisiones con su costo y límites
       medidos. Añadir el LCP y el resto de resultados cuando se cierre la 12.
 - [ ] **15** Validar cambios antes de publicar.
+      Hecho el flujo `validate.yml` para `dev` y pull requests, sin permisos de publicación:
+      tipos, compilación, rutas, anclas, igualdad entre idiomas, HTML sin JavaScript y peso
+      del JavaScript, en la raíz y bajo una subruta. En local detectó diez fallos provocados.
+      Falta ver su primera ejecución en GitHub. No mide la carga total, el LCP ni el CLS.
 - [ ] **16** Explicar cómo se revisa y prueba el código hecho con asistentes.
       Los casos ya dicen dónde se usó: Codex en AstraMusic y MDA_project, Claude Code en
       este sitio. Falta un ejemplo real de una sugerencia corregida, con capturas.
