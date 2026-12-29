@@ -10,6 +10,9 @@ import type { IconName } from '../components/Icon';
 import type { Text } from '../i18n';
 import astraInicio from '../assets/proyectos/astramusic-inicio.png';
 import astraCola from '../assets/proyectos/astramusic-cola.png';
+import astraMovilInicio from '../assets/proyectos/astramusic-android-inicio.jpg';
+import astraMovilPlaylist from '../assets/proyectos/astramusic-android-playlist.jpg';
+import astraMovilReproductor from '../assets/proyectos/astramusic-android-reproductor.jpg';
 import techcolCatalogo from '../assets/proyectos/techcol-catalogo.png';
 import techcolAdmin from '../assets/proyectos/techcol-admin.png';
 
@@ -41,25 +44,25 @@ export const site = {
   fullName: 'Nicolas Rios Osorio',
   repo: REPO,
   shader: `${REPO}/blob/main/src/background/crt-shader.frag`,
-  /** PDF dentro de `public/`, por ejemplo 'cv.pdf'. Sin datos de terceros. */
-  cv: null as string | null,
+  /** PDF dentro de `public/`, uno por idioma. Sin datos de terceros. */
+  cv: { en: 'cv/Nicolas-Rios-Osorio-CV-en.pdf', es: 'cv/Nicolas-Rios-Osorio-CV-es.pdf' } as Text | null,
   role: {
     en: 'Junior full stack developer',
     es: 'Desarrollador full stack junior',
   } satisfies Text,
   description: {
-    en: 'Portfolio of Nicolas Rios Osorio, a junior full stack developer in Medellín, Colombia. Web applications, internal systems and mobile apps.',
-    es: 'Portafolio de Nicolas Rios Osorio, desarrollador full stack junior en Medellín, Colombia. Aplicaciones web, sistemas internos y apps móviles.',
+    en: 'Portfolio of Nicolas Rios Osorio, a junior full stack developer in Medellín, Colombia. ASP.NET, SQL Server, Spring Boot, React, Flutter and Python.',
+    es: 'Portafolio de Nicolas Rios Osorio, desarrollador full stack junior en Medellín, Colombia. ASP.NET, SQL Server, Spring Boot, React, Flutter y Python.',
   } satisfies Text,
   /** A quién ayuda y con qué: se lee antes que la experiencia. */
   pitch: {
-    en: 'I help companies turn their processes into web applications, internal systems and mobile apps.',
-    es: 'Ayudo a empresas a convertir sus procesos en aplicaciones web, sistemas internos y apps móviles.',
+    en: 'I help teams build and modernize web applications, from the frontend to the database.',
+    es: 'Ayudo a equipos a construir y modernizar aplicaciones web, del frontend a la base de datos.',
   } satisfies Text,
   /** La prueba: cada tecnología, junto a lo que se hizo con ella. */
   bio: {
-    en: 'I have worked with .NET and SQL Server on a sales system migration at Aviatur, with Spring Boot and React on TechCol, an online store built as a team, and with Flutter on AstraMusic, my own music player. If you need a junior developer who adapts to the stack and learns from code reviews, let’s talk.',
-    es: 'He trabajado con .NET y SQL Server en la migración de un sistema de ventas en Aviatur, con Spring Boot y React en TechCol, tienda en línea hecha en equipo, y con Flutter en AstraMusic, mi reproductor de música. Si buscas un desarrollador junior que se adapte al stack y aprenda de las revisiones de código, hablemos.',
+    en: 'During a six-month internship at Aviatur, I worked mainly on the frontend of a booking module with ASP.NET, as part of its sales system migration. I also worked on the backend of TechCol, a team-built store with Spring Boot and React, and released AstraMusic, my Flutter app.',
+    es: 'Durante seis meses de práctica en Aviatur desarrollé sobre todo el frontend de un módulo de reservas con ASP.NET, dentro de la migración de su sistema de ventas. También trabajé en el backend de TechCol, una tienda hecha en equipo con Spring Boot y React, y publiqué AstraMusic, mi app en Flutter.',
   } satisfies Text,
   about: {
     en: 'A static site inspired by the Omarchy desktop: tiled windows, square corners and a CRT background written in GLSL that changes tone with each section. The animation stops when the tab is hidden, when paused, or when your system asks for reduced motion.',
@@ -72,7 +75,7 @@ export const site = {
 export const status: { label: Text; value: Text }[] = [
   {
     label: { en: 'looking for', es: 'busco' },
-    value: { en: 'first professional role', es: 'primer empleo profesional' },
+    value: { en: 'junior full stack role', es: 'puesto junior full stack' },
   },
   {
     label: { en: 'mode', es: 'modalidad' },
@@ -118,6 +121,27 @@ export const projects: Project[] = [
           es: 'Reproductor ampliado de AstraMusic junto a la cola de reproducción',
         },
       },
+      {
+        src: astraMovilInicio,
+        alt: {
+          en: 'AstraMusic on Android: home screen with playlists, recently added songs and the mini player',
+          es: 'AstraMusic en Android: inicio con playlists, canciones añadidas recientemente y minirreproductor',
+        },
+      },
+      {
+        src: astraMovilPlaylist,
+        alt: {
+          en: 'AstraMusic on Android: a playlist with 18 songs and its play and shuffle buttons',
+          es: 'AstraMusic en Android: playlist de 18 canciones con botones para reproducir y mezclar',
+        },
+      },
+      {
+        src: astraMovilReproductor,
+        alt: {
+          en: 'AstraMusic on Android: full screen player with cover art and playback controls',
+          es: 'AstraMusic en Android: reproductor a pantalla completa con carátula y controles',
+        },
+      },
     ],
   },
   {
@@ -153,6 +177,31 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: 'MDA_project',
+    description: {
+      en: 'A web app that publishes an interactive story as a social network wall: characters, threads, replies and clippings. It has a private editorial panel and a read-only API in C# with ASP.NET Core 10, a PostgreSQL database and a public site in Next.js.',
+      es: 'Aplicación web que publica una historia interactiva como el muro de una red social: personajes, hilos, respuestas y recortes. Tiene un panel editorial privado y una API de solo lectura en C# con ASP.NET Core 10, base de datos PostgreSQL y un sitio público en Next.js.',
+    },
+    role: { en: 'Solo project', es: 'Proyecto individual' },
+    status: { en: 'In development', es: 'En desarrollo' },
+    tech: ['C#', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Next.js'],
+    repos: [{ href: 'https://github.com/nicorioso/MDA_project' }],
+    url: null,
+    slug: 'mda-project',
+  },
+  {
+    name: 'DescargadorVideos',
+    description: {
+      en: 'A desktop app in Python for Linux and Windows that downloads YouTube videos and playlists as MKV or MP3, using yt-dlp and FFmpeg. Downloads run on a separate thread, so the interface keeps showing progress and lets you cancel.',
+      es: 'Aplicación de escritorio en Python para Linux y Windows que descarga videos y playlists de YouTube en MKV o MP3, con yt-dlp y FFmpeg. La descarga corre en un hilo aparte, así la interfaz sigue mostrando el progreso y permite cancelar.',
+    },
+    role: { en: 'Solo project', es: 'Proyecto individual' },
+    status: { en: '2026', es: '2026' },
+    tech: ['Python', 'CustomTkinter', 'yt-dlp', 'FFmpeg'],
+    repos: [{ href: 'https://github.com/nicorioso/DescargadorVideos' }],
+    url: null,
+  },
+  {
     name: 'Carbon',
     description: {
       en: 'My Arch Linux and Hyprland setup: a monochrome identity inspired by Omarchy, with square corners and restrained animations. It gathers the dotfiles with an installation and backup guide.',
@@ -173,20 +222,24 @@ export const experience: { title: Text; place: Text; date: Text; points: Text[] 
     date: { en: '2026, 6 months', es: '2026, 6 meses' },
     points: [
       {
-        en: 'Developed a travel booking module with ASP.NET Framework 4.8 and SQL Server, as part of the migration of the sales system from PHP to .NET.',
-        es: 'Desarrollé un módulo de reservas de viajes con ASP.NET Framework 4.8 y SQL Server, dentro de la migración del sistema de ventas de PHP a .NET.',
+        en: 'Developed mainly the frontend of the travel booking module, with ASP.NET MVC (.NET Framework 4.8) and Razor, as part of the migration of the sales system from PHP to .NET.',
+        es: 'Desarrollé sobre todo el frontend del módulo de reservas de viajes, con ASP.NET MVC (.NET Framework 4.8) y Razor, dentro de la migración del sistema de ventas de PHP a .NET.',
       },
       {
-        en: 'Implemented the stored procedures for the module in SQL Server.',
-        es: 'Implementé los procedimientos almacenados del módulo en SQL Server.',
+        en: 'The module quotes the trip, creates the booking once the client agrees, hands it over to the payments area and completes it after payment.',
+        es: 'El módulo cotiza el viaje, crea la reserva cuando el cliente acepta, la pasa al área de pagos y la finaliza tras el pago.',
+      },
+      {
+        en: 'Implemented stored procedures for the module in SQL Server and, in the backend code, the check that the employee is registered and has permission.',
+        es: 'Implementé procedimientos almacenados del módulo en SQL Server y, en el código del backend, la validación de que el trabajador esté registrado y tenga permisos.',
       },
       {
         en: 'Consumed and validated APIs with Postman.',
         es: 'Consumí y validé APIs con Postman.',
       },
       {
-        en: 'Worked alongside a senior developer and applied their code reviews.',
-        es: 'Trabajé junto a un desarrollador senior y apliqué sus revisiones de código.',
+        en: 'Worked alongside a senior developer, who did most of the testing, and applied their code reviews.',
+        es: 'Trabajé junto a un desarrollador senior, que hacía la mayoría de las pruebas, y apliqué sus revisiones de código.',
       },
     ],
   },
@@ -226,13 +279,13 @@ export const education: { title: Text; place: Text; date: string }[] = [
 export const stack: { group: Text; items: string[] | Record<keyof Text, string[]> }[] = [
   {
     group: { en: 'Languages', es: 'Lenguajes' },
-    items: ['C#', 'Java', 'Python', 'Dart', 'Rust', 'JavaScript', 'HTML', 'CSS'],
+    items: ['C#', 'Java', 'Python', 'Dart', 'JavaScript', 'HTML', 'CSS'],
   },
   {
     group: { en: 'Frameworks', es: 'Frameworks' },
-    items: ['.NET', '.NET Framework 4.8', 'Blazor', 'Spring Boot', 'React', 'Flutter'],
+    items: ['.NET', '.NET Framework 4.8', 'Spring Boot', 'React', 'Flutter'],
   },
-  { group: { en: 'Databases', es: 'Bases de datos' }, items: ['SQL Server', 'MySQL', 'SQLite'] },
+  { group: { en: 'Databases', es: 'Bases de datos' }, items: ['SQL Server', 'PostgreSQL', 'MySQL', 'SQLite'] },
   {
     group: { en: 'Tools', es: 'Herramientas' },
     items: ['Linux', 'Git', 'Docker', 'Postman', 'VS Code', 'Visual Studio', 'Codex', 'Claude Code'],

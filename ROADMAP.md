@@ -6,16 +6,25 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 
 ## P0 · Presentación y evidencia para backend y .NET
 
-- [ ] **01** Preparar el CV público en español e inglés con el propietario.
-- [ ] **02** Enfocar la portada y destacar la práctica en Aviatur.
+- [x] **01** Preparar el CV público en español e inglés con el propietario.
+      Aprobado el 29 de diciembre de 2026. Los PDF están en `public/cv/` y la portada los
+      enlaza por idioma. Se regeneran con `privado/cv/generar.py`.
+- [x] **02** Enfocar la portada y destacar la práctica en Aviatur.
+      Rol «full stack junior», sin énfasis: en Aviatur hizo sobre todo frontend y el
+      backend se demuestra en TechCol. Portada, metadatos, imagen y CV coinciden.
 - [ ] **03** Corregir moneda, importes, existencias y generación de códigos en el
       backend de TechCol. Verificar las correcciones antes de actualizar el caso.
 - [ ] **04** Incorporar MDA_project con capturas y caso de estudio cuando esté listo.
+      El caso y los enlaces a código C# ya están en ambos idiomas. Faltan las capturas.
 
 ## P1 · Facilitar la evaluación técnica
 
 - [ ] **05** Contar Aviatur como caso con un resultado autorizado.
+      El bloque de experiencia ya explica el flujo de reservas y la parte propia. Falta
+      un resultado que se pueda divulgar.
 - [ ] **06** Asociar las tecnologías a experiencia y proyectos.
+      Python se demuestra con DescargadorVideos, y C#, con MDA_project. Rust se retiró del
+      stack hasta tener acceso a su repositorio, y Blazor, por falta de un ejemplo.
 - [ ] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
 - [ ] **08** Mostrar la contribución al backend de TechCol.
 - [ ] **09** Mejorar el acceso al código y las capturas en móvil.
@@ -23,7 +32,7 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 
 ## P2 · Verificación y documentación
 
-- [ ] **11** Añadir una captura de AstraMusic en Android.
+- [x] **11** Añadir una captura de AstraMusic en Android.
 - [ ] **12** Medir el sitio, incluido WebGL en un teléfono real, y AstraMusic.
 - [ ] **13** Revisar accesibilidad, lector de pantalla, temas y navegación móvil.
 - [ ] **14** Completar el README para quienes evalúan el proyecto.

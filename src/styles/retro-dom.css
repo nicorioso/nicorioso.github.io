@@ -216,7 +216,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 700;
   line-height: 1.2;
 }
-.role { margin-top: -1rem; color: var(--accent); }
+.role { margin-top: -1rem; color: var(--accent); text-wrap: balance; }
 .pitch { max-width: 50ch; font-size: var(--text-lg); font-weight: 700; line-height: 1.4; text-wrap: balance; }
 .prose { max-width: 62ch; text-wrap: pretty; }
 .prompt { color: var(--dim); }
@@ -266,8 +266,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   justify-content: space-between;
   gap: 2ch;
 }
-.readout dt { color: var(--dim); }
-.readout dd { text-align: right; }
+/* Un valor de dos líneas se confundía con la fila siguiente: la línea las separa. */
+.readout > div + div { margin-top: 0.375rem; padding-top: 0.375rem; border-top: 1px solid var(--line); }
+.readout dt { flex: none; color: var(--dim); }
+.readout dd { text-align: right; text-wrap: balance; }
 
 .themes { margin-inline: -1ch; }
 .themes button,
@@ -307,16 +309,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .tech { display: flex; flex-wrap: wrap; gap: 0 2ch; color: var(--dim); }
 
 .shots { display: grid; gap: var(--gap); }
-.shots img {
+.shots-tall { display: grid; grid-template-columns: repeat(3, minmax(0, 15rem)); gap: var(--gap); }
+.shots img,
+.shots-tall img {
   display: block;
   width: 100%;
   height: auto;
   border: var(--border) solid var(--line);
 }
-@media (min-width: 40rem) { .shots { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 40rem) { .shots { grid-template-columns: var(--cols); } }
 /* En una columna la captura completa sería ilegible: se muestra un recorte mayor. */
 @media (max-width: 39.99rem) {
+  .is-master .win-body { gap: 1rem; }
   .shots img { aspect-ratio: 4 / 3; object-fit: cover; object-position: left; }
+  .shots .is-tall { width: 60%; aspect-ratio: 10 / 21; }
+  .is-master .prompt { display: none; }
 }
 
 /* ---------- caso de estudio ---------- */

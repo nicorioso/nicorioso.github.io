@@ -6,12 +6,25 @@ import type { Lang } from '../i18n';
 interface Props {
   shots: NonNullable<Project['shots']>;
   lang: Lang;
+  /** En el inicio, una sola captura vertical acompaña a las horizontales. */
+  compact?: boolean;
 }
-const { shots, lang } = Astro.props;
+const { shots, lang, compact } = Astro.props;
+const isTall = (s: (typeof shots)[number]) => s.src.height > s.src.width;
+const wide = shots.filter((s) => !isTall(s));
+const tall = shots.filter(isTall);
+const row = compact ? [...wide, ...tall.slice(0, 1)] : wide;
+// Cada columna mide según la proporción de su imagen: así todas quedan igual de altas.
+const cols = row.map((s) => `${(s.src.width / s.src.height).toFixed(3)}fr`).join(' ');
 ---
-{/* En móvil se recortan a 4:3, así que la imagen se dibuja más ancha que su caja. */}
-<div class="shots">
-  {shots.map((s) => (
-    <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 42rem, (min-width: 40rem) 46vw, 130vw" quality={80} />
-  ))}
+{/* En móvil las horizontales se recortan a 4:3, así que se dibujan más anchas que su caja. */}
+<div class="shots" style={`--cols: ${cols}`}>
+  {row.map((s) => isTall(s)
+    ? <Image class="is-tall" src={s.src} alt={s.alt[lang]} widths={[240, 480]} sizes="(min-width: 40rem) 10rem, 60vw" quality={80} />
+    : <Image src={s.src} alt={s.alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 60rem) 42rem, (min-width: 40rem) 46vw, 130vw" quality={80} />)}
 </div>
+{!compact && tall.length > 0 && (
+  <div class="shots-tall">
+    {tall.map((s) => <Image src={s.src} alt={s.alt[lang]} widths={[240, 480]} sizes="(min-width: 40rem) 15rem, 30vw" quality={80} />)}
+  </div>
+)}

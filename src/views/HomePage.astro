@@ -51,7 +51,7 @@ const jsonLd = {
       <div class="actions">
         <a class="action is-primary" href="#projects">{t.viewProjects}</a>
         <a class="action" href="#contact">{t.contactMe}</a>
-        {site.cv && <a class="action" href={asset(site.cv)}>{t.downloadCv}</a>}
+        {site.cv && <a class="action" href={asset(site.cv[lang])}>{t.downloadCv}</a>}
         {!site.cv && <Pending what="site.cv, PDF sin datos de terceros" />}
       </div>
       <p class="prompt" aria-hidden="true">{site.name} ~ $ <span class="cursor"></span></p>
@@ -78,7 +78,7 @@ const jsonLd = {
     <div class="tiles">
       {shownProjects.map((p) => (
         <WindowCard title={p.name} heading={3} meta={p.status[lang]}>
-          {p.shots && <Shots shots={p.shots} lang={lang} />}
+          {p.shots && <Shots shots={p.shots} lang={lang} compact />}
           {p.description ? <p class="prose">{p.description[lang]}</p> : <Pending what="description" />}
           <ul class="tech"><li>{p.role[lang]}</li>{p.tech.map((i) => <li>{i}</li>)}</ul>
           <ProjectActions project={p} lang={lang} showCase />
