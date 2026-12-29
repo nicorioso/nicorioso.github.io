@@ -31,24 +31,39 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
       completa, también sin JavaScript. No se añadió otro acceso al destacado en la
       portada móvil: «Ver proyectos» ya lleva a él y el cuadro ocupa toda la pantalla.
 - [ ] **10** Alinear GitHub, LinkedIn y el portafolio anterior con el propietario.
-      README del perfil de GitHub actualizado el 29 de diciembre de 2026. Faltan la
-      biografía y las descripciones de los repositorios. LinkedIn lo lleva el propietario.
+      README del perfil y biografía de GitHub listos el 29 de diciembre de 2026. Faltan las
+      descripciones de los repositorios. LinkedIn lo lleva el propietario.
 
 ## P2 · Verificación y documentación
 
 - [x] **11** Añadir una captura de AstraMusic en Android.
 - [ ] **12** Medir el sitio, incluido WebGL en un teléfono real, y AstraMusic.
-- [ ] **13** Revisar accesibilidad, lector de pantalla, temas y navegación móvil.
+      LCP del sitio publicado (`c0b82c9`) el 29 de diciembre de 2026, mediana de cinco cargas
+      sin caché. Chromium 159 con WebGL, 412 × 823 px, 1,47 Mbps, 562 ms de latencia y
+      procesador 4 veces más lento:
+
+      | Página | LCP | Elemento |
+      |---|---:|---|
+      | Inicio (en / es) | 2,09 / 2,05 s | texto de presentación |
+      | Caso de AstraMusic (es) | 2,08 s; antes 2,60 s | primera captura |
+      | Caso de TechCol (en) | 2,11 s; antes 2,40 s | primera captura |
+      | Caso de MDA_project (en) | 2,08 s | texto |
+
+      CLS de 0 y sin bloqueos del procesador en todas. AstraMusic superaba los 2,5 s: ahora
+      la primera captura de cada caso se pide sin esperar. El inicio y MDA_project se
+      midieron en `8b41c28`; ese cambio no los toca. Faltan WebGL en un teléfono real y las mediciones de AstraMusic.
+- [x] **13** Revisar accesibilidad, lector de pantalla, temas y navegación móvil.
       Revisado el 29 de diciembre de 2026 en Chromium, a 320, 375 y 1440 px, en los tres
       temas: teclado, foco, contraste, tamaños, espaciado de texto, movimiento reducido, sin
       JavaScript y con módulos que no cargan. Corregidos: las ventanas quedaban ocultas si
       fallaba un módulo, el foco no se veía en la sección activa, el cursor parpadeaba sin
       pausa posible, el nombre del botón de tema y los botones móviles de 36 px. Las capturas
       se amplían en una ventana que se cierra con el botón, Esc o tocando fuera.
-      Falta probar con un lector de pantalla y en un teléfono real.
+      El propietario lo probó en su teléfono y dio la tarea por cerrada. No consta una prueba
+      con lector de pantalla.
 - [x] **14** Completar el README para quienes evalúan el proyecto.
       En inglés, con versión en español: enlace, captura, decisiones con su costo y límites
-      medidos. Añadir el LCP y el resto de resultados cuando se cierre la 12.
+      medidos. Incluye el LCP; añadir el resto cuando se cierre la 12.
 - [x] **15** Validar cambios antes de publicar.
       Hecho el flujo `validate.yml` para `dev` y pull requests, sin permisos de publicación:
       tipos, compilación, rutas, anclas, igualdad entre idiomas, HTML sin JavaScript y peso
@@ -70,10 +85,13 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - **06** Indicar en el stack dónde se usó cada tecnología: se probó el 29 de diciembre de
   2026 y no convenció. La sección se queda como estaba.
 - **18** Pedir una recomendación profesional.
+- Añadir MTI al portafolio: es el proyecto de grado del colegio y es muy antiguo.
 
 ## Otros pendientes del proyecto
 
 - [ ] **Orquestador de IA en Rust:** aplazado, en desarrollo. Añadirlo cuando haya una
       versión que mostrar y, entonces, incluir Rust en la presentación del inicio.
+      El repositorio `SoftwareMultiagentes` es una versión descartada que el propietario
+      borrará; la nueva se hace con Codex y Claude Code.
 - [ ] Registrar el sitio en Google Search Console y enviar `sitemap.xml`.
 - [ ] Reemplazar el CV antiguo donde se haya subido: incluye datos de la referencia laboral.

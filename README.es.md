@@ -57,13 +57,13 @@ No hay analítica, CDN, fuentes remotas ni API de terceros. GitHub Pages solo si
 | Primera carga | 200 KB | unos 170 KB en el inicio, la más pesada |
 | JavaScript comprimido | 25 KB | unos 15 KB, con lo escrito en el HTML |
 | Cambios de diseño (CLS) | 0,1 | 0 |
-| LCP en un móvil simulado | 2,5 s | sin medir todavía |
+| LCP en un móvil simulado | 2,5 s | unos 2,1 s en el inicio y en los casos |
 
-Medido el 29 de diciembre de 2026 en Chromium, a 1440 px de ancho y sin caché.
+Medido el 29 de diciembre de 2026 en el sitio publicado, en Chromium y sin caché. El LCP es la mediana de cinco cargas a 412 px de ancho, con una red 4G lenta (1,47 Mbps y 562 ms de latencia) y un procesador cuatro veces más lento. Lo demás se midió a 1440 px.
 
 **Se comprueba solo:** cada push a `dev` revisa tipos, enlaces internos, igualdad entre idiomas y límite de JavaScript, sin publicar ([`validate.yml`](.github/workflows/validate.yml)).
 
-**Falta:** el sitio no tiene pruebas automáticas de interfaz, y no se ha probado en un teléfono real ni con lector de pantalla. Lo pendiente está en [ROADMAP.md](ROADMAP.md).
+**Falta:** el sitio no tiene pruebas automáticas de interfaz, y no consta una prueba con lector de pantalla. Lo pendiente está en [ROADMAP.md](ROADMAP.md).
 
 ## Ejecutarlo
 
