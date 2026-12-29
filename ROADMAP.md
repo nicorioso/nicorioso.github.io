@@ -12,10 +12,6 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [x] **02** Enfocar la portada y destacar la práctica en Aviatur.
       Rol «full stack junior», sin énfasis: en Aviatur hizo sobre todo frontend y el
       backend se demuestra en TechCol. Portada, metadatos, imagen y CV coinciden.
-- [ ] **03** Corregir moneda, importes, existencias y generación de códigos en el
-      backend de TechCol. Verificar las correcciones antes de actualizar el caso.
-      Añadir dos hallazgos del 29 de diciembre de 2026: el token de acceso sirve para
-      renovar la sesión y el carrito puede cambiar entre la orden y el cobro.
 - [ ] **04** Incorporar MDA_project con capturas y caso de estudio cuando esté listo.
       El caso y los enlaces a código C# ya están en ambos idiomas. Faltan las capturas.
 
@@ -30,7 +26,9 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 - [x] **07** Enlazar ejemplos concretos de código, pruebas y documentación.
       Enlaces permanentes en los tres casos. TechCol distingue el código propio de las
       pruebas de sus compañeros.
-- [ ] **08** Mostrar la contribución al backend de TechCol.
+- [x] **08** Mostrar la contribución al backend de TechCol.
+      Reparto por commits y líneas, y recorrido de la compra en seis pasos enlazados al
+      código. Los pasos cumplen la función del diagrama y de su equivalente textual.
 - [x] **09** Mejorar el acceso al código y las capturas en móvil.
       Los detalles y los enlaces van antes del artículo y cada captura abre la imagen
       completa, también sin JavaScript. No se añadió otro acceso al destacado en la
@@ -54,8 +52,11 @@ tareas. La [guía de mejoras](docs/README.md) explica cómo abordar cada una y e
 
 - [ ] **17** Mostrar Carbon y documentar las aportaciones propias.
 
-La tarea **18**, una recomendación profesional, queda descartada por decisión del
-propietario.
+## Descartadas por decisión del propietario
+
+- **03** Corregir el backend de TechCol: fue su proyecto de grado en el SENA, ya entregado.
+  El caso conserva los límites conocidos.
+- **18** Pedir una recomendación profesional.
 
 ## Otros pendientes del proyecto
 

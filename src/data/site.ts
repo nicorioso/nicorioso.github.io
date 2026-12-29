@@ -147,10 +147,10 @@ export const projects: Project[] = [
   {
     name: 'TechCol',
     description: {
-      en: 'An online store for computer components, with a public catalog, two-step sign-in, a cart, PayPal sandbox payments and an administration panel. I worked mainly on the backend.',
-      es: 'Tienda en línea de componentes de computador, con catálogo público, acceso en dos pasos, carrito, pagos de prueba con PayPal y panel de administración. Trabajé sobre todo en el backend.',
+      en: 'My SENA graduation project: an online store for computer components, with a public catalog, two-step sign-in, a cart, PayPal sandbox payments and an administration panel. I worked mainly on the backend.',
+      es: 'Mi proyecto de grado en el SENA: una tienda en línea de componentes de computador, con catálogo público, acceso en dos pasos, carrito, pagos de prueba con PayPal y panel de administración. Trabajé sobre todo en el backend.',
     },
-    role: { en: 'Team project, mainly backend', es: 'Proyecto en equipo, sobre todo backend' },
+    role: { en: 'Team graduation project, mainly backend', es: 'Proyecto de grado en equipo, sobre todo backend' },
     status: { en: '2025-2026', es: '2025-2026' },
     tech: ['Java', 'Spring Boot', 'MySQL', 'React', 'Docker'],
     repos: [
@@ -245,7 +245,7 @@ export const experience: { title: Text; place: Text; date: Text; points: Text[] 
   },
   {
     title: { en: 'Web developer', es: 'Desarrollador web' },
-    place: { en: 'TechCol, team project', es: 'TechCol, proyecto en equipo' },
+    place: { en: 'TechCol, SENA graduation project', es: 'TechCol, proyecto de grado del SENA' },
     date: { en: '2025-2026', es: '2025-2026' },
     points: [
       {

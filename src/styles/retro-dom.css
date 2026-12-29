@@ -342,8 +342,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case h3 { margin-top: 0.5rem; font-weight: 700; }
 .case ul { display: grid; gap: 0.5rem; }
 .case li { position: relative; padding-left: 2ch; }
-.case li::before { content: '-'; position: absolute; left: 0; color: var(--accent); }
-.case code { padding-inline: 0.5ch; background: var(--surface); font: inherit; }
+/* Recorridos: cada paso es un cuadro unido al siguiente; sin CSS queda la lista numerada. */
+.case ol { display: grid; gap: 1.25rem; padding: 0; list-style: none; counter-reset: step; }
+.case ol li { padding: 0.75rem 1.5ch 0.75rem 5ch; border: var(--border) solid var(--line); counter-increment: step; }
+.case ol li::before { content: counter(step); position: absolute; left: 2ch; color: var(--accent); font-weight: 700; }
+.case ol li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(100% + var(--border));
+  left: 2.5ch;
+  width: var(--border);
+  height: 1.25rem;
+  background: var(--accent);
+}
+.case ul li::before { content: '-'; position: absolute; left: 0; color: var(--accent); }
+.case code { padding-inline: 0.5ch; background: var(--surface); font: inherit; overflow-wrap: anywhere; }
 
 .entry + .entry { padding-top: 1rem; border-top: 1px solid var(--line); }
 .entry h3 { font-weight: 700; }
